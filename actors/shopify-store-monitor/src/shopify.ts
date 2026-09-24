@@ -5,7 +5,7 @@
 import { isAllowed } from './robots.js';
 import { StoreError, type RawProduct, type StoreInfo } from './types.js';
 
-export const USER_AGENT = 'Mozilla/5.0 (compatible; ShopifyStoreMonitor/0.1; +https://apify.com)';
+export const USER_AGENT = 'Mozilla/5.0 (compatible; ShopifyStoreMonitor/0.1; +https://apify.com/harvestworks/shopify-store-monitor)';
 const ROBOTS_TOKEN = 'ShopifyStoreMonitor';
 export const PAGE_SIZE = 250;
 const MAX_PAGES = 400;
