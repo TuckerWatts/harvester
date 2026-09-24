@@ -1,0 +1,31 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Shopify Store Monitor output",
+  "description": "Product rows (full mode), change rows (changes mode) and free store_error rows in the default dataset, plus a per-store run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "All rows. Each row's \"type\" is \"product\", \"change\" or \"store_error\".",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "productsTable": {
+      "type": "string",
+      "title": "Products (table view)",
+      "description": "Key product fields for full-mode runs.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=products"
+    },
+    "changesTable": {
+      "type": "string",
+      "title": "Changes (table view)",
+      "description": "Key change fields for changes-mode runs.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=changes"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Per-store status, result counts, and whether the max charge limit stopped the run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

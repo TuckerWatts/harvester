@@ -1,11 +1,12 @@
 {
   "actorSpecification": 1,
   "name": "shopify-store-monitor",
-  "title": "Shopify Store Monitor \u2014 Products, Prices & Stock Changes",
+  "title": "Shopify Store Monitor — Products, Prices & Stock Changes",
   "description": "Get every product and variant from any public Shopify store, or run it on a schedule to get only price drops, restocks, sold-outs, and new or removed products.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",
+  "output": "./output_schema.json",
   "storages": {
     "dataset": "./dataset_schema.json"
   },
