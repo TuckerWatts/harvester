@@ -1,0 +1,237 @@
+{
+  "products": [
+    {
+      "id": 7661008683090,
+      "title": "Carry the Universe",
+      "handle": "carry-the-universe",
+      "body_html": "<p>Every gloss, plus somewhere to put them.</p>\n<p>The gloss lineup with a home to match. Carry the Universe pairs all four Sparkle + Swirl Lip Gloss Duos with the double-sided Angel &amp; Villain pouch. Eight swirled shades, all eight UNIVERSTARS, and a wipe-clean bag that goes wherever you do.</p>\n<p>Includes: All four Sparkle + Swirl Lip Gloss Duos · Angel &amp; Villain Cosmetic Bag</p>",
+      "published_at": "2026-09-24T09:25:24-07:00",
+      "created_at": "2026-09-17T16:35:38-07:00",
+      "updated_at": "2026-09-24T11:47:42-07:00",
+      "vendor": "ColourPop",
+      "product_type": "Gloss Bundle + Bag",
+      "tags": [
+        "#.hidden:true",
+        "#.limit:5",
+        "collab:BT21",
+        "event:BT21AngelsandVillians",
+        "lip-gloss",
+        "Lips",
+        "new-arrival",
+        "productsize:full",
+        "SKULifecycle:Limited Life",
+        "unittype:bundle",
+        "value_sets"
+      ],
+      "variants": [
+        {
+          "id": 42739735986258,
+          "title": "Default Title",
+          "option1": "Default Title",
+          "option2": null,
+          "option3": null,
+          "sku": "Bundle-CarryTheUniverse",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "62.00",
+          "grams": 310,
+          "compare_at_price": "0.00",
+          "position": 1,
+          "product_id": 7661008683090,
+          "created_at": "2026-09-17T16:35:38-07:00",
+          "updated_at": "2026-09-24T11:47:42-07:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 34714432176210,
+          "created_at": "2026-09-21T14:26:19-07:00",
+          "position": 1,
+          "updated_at": "2026-09-21T14:26:20-07:00",
+          "product_id": 7661008683090,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/1338/0845/files/BT21_GlossBundlewithBag_CarrytheUniverse_ProductStylized.jpg?v=1790025980",
+          "width": 3000,
+          "height": 3000
+        },
+        {
+          "id": 34714432143442,
+          "created_at": "2026-09-21T14:26:19-07:00",
+          "position": 2,
+          "updated_at": "2026-09-21T14:26:20-07:00",
+          "product_id": 7661008683090,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/1338/0845/files/BT21_GlossBundlewithBag_CarrytheUniverse_ECOM.jpg?v=1790025980",
+          "width": 3000,
+          "height": 3000
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "position": 1,
+          "values": [
+            "Default Title"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7661008420946,
+      "title": "The Holo Haul",
+      "handle": "the-holo-haul",
+      "body_html": "<p>Four duos. Eight shades. One haul. Every gloss, no choosing. The Holo Haul brings all four Sparkle + Swirl Lip Gloss Duos together, which is eight swirled, sparkle-flecked shades in four tubes. Wear them solo, layer them, or swirl them into something nobody else has. Four duos means all eight UNIVERSTARS.</p>\n<p>Includes: All four Sparkle + Swirl Lip Gloss Duos: Royal N’ Tough · Crunchy n’ Pass",
+      "published_at": "2026-09-24T09:25:23-07:00",
+      "created_at": "2026-09-17T16:31:32-07:00",
+      "updated_at": "2026-09-24T11:47:42-07:00",
+      "vendor": "ColourPop",
+      "product_type": "Gloss Bundle",
+      "tags": [
+        "#.hidden:true",
+        "#.limit:5",
+        "collab:BT21",
+        "event:BT21AngelsandVillians",
+        "lip-gloss",
+        "Lips",
+        "new-arrival",
+        "productsize:full",
+        "SKULifecycle:Limited Life",
+        "unittype:bundle",
+        "value_sets"
+      ],
+      "variants": [
+        {
+          "id": 42739735429202,
+          "title": "Default Title",
+          "option1": "Default Title",
+          "option2": null,
+          "option3": null,
+          "sku": "Bundle-TheHoloHaul",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "52.00",
+          "grams": 170,
+          "compare_at_price": "0.00",
+          "position": 1,
+          "product_id": 7661008420946,
+          "created_at": "2026-09-17T16:31:32-07:00",
+          "updated_at": "2026-09-24T11:47:42-07:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 34714430144594,
+          "created_at": "2026-09-21T14:25:27-07:00",
+          "position": 1,
+          "updated_at": "2026-09-21T14:25:28-07:00",
+          "product_id": 7661008420946,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/1338/0845/files/BT21_GlossBundle_TheHoloHaul_Product_Stylized.jpg?v=1790025928",
+          "width": 3000,
+          "height": 3000
+        },
+        {
+          "id": 34714430046290,
+          "created_at": "2026-09-21T14:25:27-07:00",
+          "position": 2,
+          "updated_at": "2026-09-21T14:25:29-07:00",
+          "product_id": 7661008420946,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/1338/0845/files/BT21_GlossBundle_TheHoloHaul_ECOM.jpg?v=1790025929",
+          "width": 3000,
+          "height": 3000
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "position": 1,
+          "values": [
+            "Default Title"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7661007831122,
+      "title": "Every Shade of Starlight",
+      "handle": "every-shade-of-starlight",
+      "body_html": "<p>Eyes, sparkle, and somewhere to keep it. Every Shade of Starlight pairs the 24 pan palette with a mystery face crystal pack and the double-sided pouch. Twenty-four shades from soft pastel to deep jewel tone, a stick-on surprise to finish the look, and a wipe-clean bag to hold the whole routine.</p>\n<p>Includes: 24 Pan Eyeshadow Palette · Mystery BT21 Face Crystals · Angel &amp; Villain Cosmetic",
+      "published_at": "2026-09-24T09:25:22-07:00",
+      "created_at": "2026-09-17T16:24:59-07:00",
+      "updated_at": "2026-09-24T11:47:42-07:00",
+      "vendor": "ColourPop",
+      "product_type": "Palette Set",
+      "tags": [
+        "#.hidden:true",
+        "#.limit:5",
+        "collab:BT21",
+        "event:BT21AngelsandVillians",
+        "eyeshadow-palette",
+        "new-arrival",
+        "productsize:full",
+        "SKULifecycle:Limited Life",
+        "unittype:bundle",
+        "value_sets"
+      ],
+      "variants": [
+        {
+          "id": 42739733921874,
+          "title": "Default Title",
+          "option1": "Default Title",
+          "option2": null,
+          "option3": null,
+          "sku": "Bundle-EveryShadeofStarlight",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "46.00",
+          "grams": 323,
+          "compare_at_price": "0.00",
+          "position": 1,
+          "product_id": 7661007831122,
+          "created_at": "2026-09-17T16:25:00-07:00",
+          "updated_at": "2026-09-24T11:47:42-07:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 34714418937938,
+          "created_at": "2026-09-21T14:18:54-07:00",
+          "position": 1,
+          "updated_at": "2026-09-21T14:18:56-07:00",
+          "product_id": 7661007831122,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/1338/0845/files/BT21_Bundle_EveryShadeofStarlight_ProductStylized.jpg?v=1790025536",
+          "width": 3000,
+          "height": 3000
+        },
+        {
+          "id": 34714418774098,
+          "created_at": "2026-09-21T14:18:54-07:00",
+          "position": 2,
+          "updated_at": "2026-09-21T14:18:56-07:00",
+          "product_id": 7661007831122,
+          "variant_ids": [],
+          "src": "https://cdn.shopify.com/s/files/1/1338/0845/files/BT21_Bundle_EveryShadeofStarlight_ECOM.jpg?v=1790025536",
+          "width": 3000,
+          "height": 3000
+        }
+      ],
+      "options": [
+        {
+          "name": "Title",
+          "position": 1,
+          "values": [
+            "Default Title"
+          ]
+        }
+      ]
+    }
+  ]
+}

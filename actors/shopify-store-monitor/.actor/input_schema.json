@@ -1,0 +1,56 @@
+{
+  "title": "Shopify Store Monitor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeUrls": {
+      "title": "Shopify store URLs",
+      "type": "array",
+      "description": "Store home pages or domains, e.g. \"https://colourpop.com\" or \"allbirds.com\". Up to 100 stores per run. Sites that are not Shopify, password-protected, or have their public product JSON disabled are reported as store_error rows (free) instead of failing the run.",
+      "editor": "stringList",
+      "prefill": ["https://colourpop.com"],
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "\"full\" returns every product with its variants. \"changes\" compares the store with the previous run and returns only price drops, price increases, restocks, sold-outs, new products and removed products. The first \"changes\" run for a store saves a baseline and returns nothing; schedule it to get changes on later runs.",
+      "editor": "select",
+      "enum": ["full", "changes"],
+      "enumTitles": ["Full catalog", "Changes since last run"],
+      "default": "full"
+    },
+    "collection": {
+      "title": "Collection handle (optional)",
+      "type": "string",
+      "description": "Only products in this collection. Use the handle from the collection URL, e.g. \"sale\" for https://store.com/collections/sale.",
+      "editor": "textfield"
+    },
+    "vendor": {
+      "title": "Vendor (optional)",
+      "type": "string",
+      "description": "Only products from this vendor/brand. Exact match, case-insensitive.",
+      "editor": "textfield"
+    },
+    "productType": {
+      "title": "Product type (optional)",
+      "type": "string",
+      "description": "Only products of this product type. Exact match, case-insensitive.",
+      "editor": "textfield"
+    },
+    "includeDescription": {
+      "title": "Include description",
+      "type": "boolean",
+      "description": "Full mode only. Adds the product description as plain text. Turn off for smaller output.",
+      "default": true
+    },
+    "maxProductsPerStore": {
+      "title": "Max products per store",
+      "type": "integer",
+      "description": "Full mode only. Stop after this many products per store. Leave empty for the whole catalog. Your run's max charge limit also caps results: the run stops cleanly when it is reached.",
+      "minimum": 1
+    }
+  },
+  "required": ["storeUrls"]
+}

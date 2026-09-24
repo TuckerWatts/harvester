@@ -1,0 +1,42 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "type": { "type": "string", "enum": ["product", "change", "store_error"], "description": "Row kind. \"product\" in full mode, \"change\" in changes mode, \"store_error\" (not charged) when a store could not be read." }
+    }
+  },
+  "views": {
+    "products": {
+      "title": "Products",
+      "transformation": {
+        "fields": ["store", "title", "vendor", "productType", "priceMin", "priceMax", "currency", "available", "url", "images", "updatedAt"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "images": { "format": "image" },
+          "url": { "format": "link" }
+        }
+      }
+    },
+    "changes": {
+      "title": "Changes",
+      "transformation": {
+        "fields": ["changeType", "store", "title", "variantTitle", "previousPrice", "price", "currency", "previousAvailable", "available", "url", "image", "detectedAt"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "image": { "format": "image" },
+          "url": { "format": "link" }
+        }
+      }
+    },
+    "errors": {
+      "title": "Store errors",
+      "transformation": { "fields": ["store", "reason", "message"] },
+      "display": { "component": "table" }
+    }
+  }
+}
