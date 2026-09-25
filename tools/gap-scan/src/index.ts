@@ -61,9 +61,9 @@ const report = renderReport({
     top,
     spotlights: [
         {
-            title: 'Shopify (planned first Actor)',
+            title: 'Shopify (our live Actor)',
             niche: shopifyNiche,
-            note: 'The brief says existing Shopify competitors rate below 3.1★. This checks that claim against every Actor whose title names Shopify.',
+            note: 'Every Actor whose title names Shopify, for tracking how our Shopify Store Monitor sits against the field.',
         },
     ],
 });

@@ -1,4 +1,4 @@
-import { type Niche, type ActorRow, whyGap, round } from './score.js';
+import { type Niche, type ActorRow, whyGap, round, ACTIVE_MIN_USERS } from './score.js';
 
 const pct = (x: number | null) => (x == null ? 'n/a' : `${Math.round(x * 100)}%`);
 const date = (s?: string | null) => (s ? s.slice(0, 10) : s === null ? 'unknown' : '—');
@@ -28,7 +28,8 @@ export function renderReport({ date: day, catalogSize, ranked, excluded, top, sp
     );
     out.push('## How to read this', '');
     out.push(
-        '- **Score** = demand (log of 30-day users + runs) × supply weakness (0–1) × guardrail fit (1 ok, 0.6 flagged, 0 excluded).',
+        '- **Score** = demand × supply weakness (0–1) × guardrail fit (1 ok, 0.6 flagged, 0 excluded).',
+        `- **Demand** is the share one more entrant could expect: 30-day users and runs divided by (active competitors + 1). **Rivals** counts Actors with ${ACTIVE_MIN_USERS}+ users in 30 days, so a big niche split among many clones ranks low.`,
         '- **Weakness** blends: best meaningful incumbent rating (<4.0★ = weak), demand-weighted rating, 30-day failure/timeout rate, share on rental pricing, and share on Actors not rebuilt in 180+ days (top incumbents only).',
         '- **Flagged** niches need a terms-of-service review before we build. Per the brief, the default is skip until Tucker decides.',
         '- Niche grouping is heuristic. Check the incumbents list before acting on a row.',
@@ -36,10 +37,10 @@ export function renderReport({ date: day, catalogSize, ranked, excluded, top, sp
     );
 
     out.push(`## Top ${top} opportunities`, '');
-    out.push('| # | Niche | Users 30d | Runs 30d | Best ★ | Fail rate | Weakness | Fit | Score |', '|---|---|---|---|---|---|---|---|---|');
+    out.push('| # | Niche | Users 30d | Rivals | Users/entrant | Runs 30d | Best ★ | Fail rate | Weakness | Fit | Score |', '|---|---|---|---|---|---|---|---|---|---|---|');
     ranked.slice(0, top).forEach((n, i) => {
         out.push(
-            `| ${i + 1} | ${esc(n.key)} | ${n.users30d.toLocaleString()} | ${n.runs30d.toLocaleString()} | ${n.bestRating?.toFixed(1) ?? '—'} | ${pct(n.weightedFailRate)} | ${round(n.weakness)} | ${n.fit.verdict} | ${round(n.score)} |`,
+            `| ${i + 1} | ${esc(n.key)} | ${n.users30d.toLocaleString()} | ${n.competitors} | ${Math.round(n.usersPerEntrant).toLocaleString()} | ${n.runs30d.toLocaleString()} | ${n.bestRating?.toFixed(1) ?? '—'} | ${pct(n.weightedFailRate)} | ${round(n.weakness)} | ${n.fit.verdict} | ${round(n.score)} |`,
         );
     });
     out.push('');
@@ -64,7 +65,7 @@ export function renderReport({ date: day, catalogSize, ranked, excluded, top, sp
             }
             const rank = ranked.indexOf(s.niche);
             out.push(
-                `Niche \`${s.niche.key}\`: ${s.niche.users30d.toLocaleString()} users/30d, best ★ ${s.niche.bestRating?.toFixed(1) ?? '—'}, fail rate ${pct(s.niche.weightedFailRate)}, rank ${rank >= 0 ? rank + 1 : 'n/a'} of ${ranked.length}. ${whyGap(s.niche).join('; ')}.`,
+                `Niche \`${s.niche.key}\`: ${s.niche.users30d.toLocaleString()} users/30d, ${s.niche.competitors} active rivals, best ★ ${s.niche.bestRating?.toFixed(1) ?? '—'}, fail rate ${pct(s.niche.weightedFailRate)}, rank ${rank >= 0 ? rank + 1 : 'n/a'} of ${ranked.length}. ${whyGap(s.niche).join('; ')}.`,
                 '',
             );
             out.push('| Incumbent | Users 30d | Rating | Fail rate | Price | Last build |', '|---|---|---|---|---|---|');

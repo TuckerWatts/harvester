@@ -31,6 +31,8 @@ export interface Niche {
     actors: ActorRow[]; // sorted by users30d desc
     users30d: number;
     runs30d: number;
+    competitors: number; // Actors with ACTIVE_MIN_USERS+ monthly users
+    usersPerEntrant: number; // users30d / (competitors + 1): an equal share for one more entrant
     bestRating: number | null;
     weightedFailRate: number;
     rentalShare: number;
@@ -44,6 +46,8 @@ export interface Niche {
 const MIN_REVIEWS = 3;
 const MIN_NICHE_USERS = 100;
 const STALE_DAYS = 180;
+// Any Actor with monthly users takes a share; clones with zero users do not.
+export const ACTIVE_MIN_USERS = 1;
 
 export function primaryPrice(item: StoreItem): { model: string; label: string } {
     const info = item.currentPricingInfo;
@@ -105,7 +109,9 @@ export function groupNiches(rows: ActorRow[]): Niche[] {
 }
 
 /**
- * Demand (squared log of users, plus log of runs) × supply weakness × guardrail fit.
+ * Demand × supply weakness × guardrail fit. Demand is what one more entrant could expect at an equal
+ * share (users and runs divided by active competitors + 1), so a big niche split 30 ways ranks below a
+ * smaller one with two incumbents.
  * Weakness is 0..1 and blends: the best meaningful incumbent's rating (the brief's "< 4.0" test),
  * demand-weighted rating across the niche, demand-weighted failure rate, share of demand on rental
  * pricing (orphaned after Oct 1, 2026), and staleness of the top incumbents' builds (when known).
@@ -144,15 +150,19 @@ export function scoreNiche(key: string, actors: ActorRow[], now = Date.now()): N
         stale: staleShare ?? 0,
     };
     const leader = first;
-    const strongLeader = w(leader) >= 0.3 && ((leader.rating ?? 0) >= 4.5 || leader.slug.startsWith('apify/'));
+    // A dominant leader that is well rated, official, or free is hard to take users from.
+    const strongLeader =
+        w(leader) >= 0.3 && ((leader.rating ?? 0) >= 4.5 || leader.slug.startsWith('apify/') || leader.pricingModel === 'FREE');
     const weakness =
         (strongLeader ? 0.5 : 1) *
         (0.3 * components.bestRatingWeak + 0.2 * components.ratingWeak + 0.25 * components.failWeak + 0.15 * components.rental + 0.1 * components.stale);
 
     const fit = assessFit(first.platform, first.dataType, actors.map((r) => ({ text: r.text, share: w(r) })), weightedFailRate);
     const fitMultiplier = fit.verdict === 'exclude' ? 0 : fit.verdict === 'flag' ? 0.6 : 1;
-    // Squared log so a 10x bigger niche matters more than a small weakness difference.
-    const demand = Math.log10(1 + users30d) ** 2 + 0.5 * Math.log10(1 + runs30d);
+    const competitors = actors.filter((r) => r.users30d >= ACTIVE_MIN_USERS).length;
+    const usersPerEntrant = users30d / (competitors + 1);
+    // Squared log so a 10x bigger share matters more than a small weakness difference.
+    const demand = Math.log10(1 + usersPerEntrant) ** 2 + 0.5 * Math.log10(1 + runs30d / (competitors + 1));
     return {
         key,
         platform: first.platform,
@@ -160,6 +170,8 @@ export function scoreNiche(key: string, actors: ActorRow[], now = Date.now()): N
         actors,
         users30d,
         runs30d,
+        competitors,
+        usersPerEntrant,
         bestRating,
         weightedFailRate,
         rentalShare,
@@ -182,7 +194,10 @@ export function whyGap(n: Niche): string[] {
     const leaderShare = leader.users30d / Math.max(1, n.users30d);
     if (leaderShare < 0.35 && n.actors.length >= 3) why.push(`fragmented: leader holds only ${Math.round(leaderShare * 100)}% of users`);
     if (!why.length) why.push('moderate weakness across several signals');
+    if (n.competitors >= 10) why.push(`caution: crowded, ${n.competitors} active competitors (${ACTIVE_MIN_USERS}+ users/30d)`);
+    if (n.competitors <= 1 && n.actors.length <= 2) why.push('caution: a single Actor, so this "niche" may just be its unusual name; check what it actually does');
     if (leaderShare >= 0.3 && leader.slug.startsWith('apify/')) why.push('caution: leader is an official Apify Actor');
+    else if (leaderShare >= 0.3 && leader.pricingModel === 'FREE') why.push('caution: leader is free');
     else if (leaderShare >= 0.3 && (leader.rating ?? 0) >= 4.5) why.push(`caution: leader is rated ${leader.rating!.toFixed(1)}★`);
     return why;
 }

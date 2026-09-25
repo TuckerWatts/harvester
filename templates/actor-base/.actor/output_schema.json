@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "__ACTOR_TITLE__ output",
+  "description": "Result rows and free error rows in the default dataset, plus a run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "All rows. Each row's \"type\" is \"result\" or \"error\".",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "resultsTable": {
+      "type": "string",
+      "title": "Results (table view)",
+      "description": "Key result fields.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=results"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Per-input status, result counts, and whether the max charge limit stopped the run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

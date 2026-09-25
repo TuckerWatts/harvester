@@ -1,0 +1,21 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "type": { "type": "string", "enum": ["result", "error"], "description": "Row kind. \"error\" rows (not charged) explain why an input has no data." }
+    }
+  },
+  "views": {
+    "results": {
+      "title": "Results",
+      "transformation": { "fields": ["url", "scrapedAt"] },
+      "display": { "component": "table", "properties": { "url": { "format": "link" } } }
+    },
+    "errors": {
+      "title": "Errors",
+      "transformation": { "fields": ["target", "reason", "message"] },
+      "display": { "component": "table" }
+    }
+  }
+}

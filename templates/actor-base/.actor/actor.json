@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "__ACTOR_NAME__",
+  "title": "__ACTOR_TITLE__",
+  "description": "TODO: one sentence, what it returns and from where. This is the Store search snippet.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 128
+}

@@ -1,0 +1,21 @@
+{
+  "title": "__ACTOR_TITLE__ input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "URLs",
+      "type": "array",
+      "description": "TODO: what to enter, with a concrete example. Up to 100 per run. Inputs that can't be read come back as free error rows instead of failing the run.",
+      "editor": "stringList",
+      "prefill": [
+        "https://example.com"
+      ],
+      "minItems": 1,
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "urls"
+  ]
+}

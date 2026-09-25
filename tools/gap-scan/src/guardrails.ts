@@ -46,7 +46,7 @@ export function assessFit(platform: string, dataType: string, texts: { text: str
     }
     if (reasons.length) return { verdict: 'exclude', reasons };
     const flags: string[] = [];
-    if (TOS_RISK.has(platform)) flags.push('terms likely restrict automated access; needs ToS review');
+    if (TOS_RISK.has(platform) || platform.startsWith('google ')) flags.push('terms likely restrict automated access; needs ToS review');
     if (failRate >= BLOCKING_FAIL_RATE) flags.push(`${Math.round(failRate * 100)}% run failure suggests the site blocks scrapers; verify polite access works first`);
     if (dataType === 'reviews' || dataType === 'comments') flags.push('output would include author names; strip personal fields');
     return { verdict: flags.length ? 'flag' : 'ok', reasons: flags };
