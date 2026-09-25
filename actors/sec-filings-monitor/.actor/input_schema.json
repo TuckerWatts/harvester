@@ -1,0 +1,53 @@
+{
+  "title": "SEC Filings Monitor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companies": {
+      "title": "Companies",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Stock tickers (e.g. \"AAPL\", \"BRK.B\") or SEC CIK numbers (e.g. \"320193\"). Up to 100 per run. Companies and funds only: individual filers are refused. Unknown tickers come back as free error rows instead of failing the run.",
+      "prefill": [
+        "AAPL",
+        "MSFT"
+      ],
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "formTypes": {
+      "title": "Form types (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Only these forms, e.g. \"8-K\", \"10-K\", \"10-Q\", \"4\", \"S-1\", \"13F-HR\". Leave empty for every form type.",
+      "prefill": [
+        "8-K",
+        "10-K",
+        "10-Q"
+      ]
+    },
+    "includeAmendments": {
+      "title": "Include amendments",
+      "type": "boolean",
+      "default": true,
+      "description": "Also return amended filings (e.g. \"10-K/A\") for the form types above."
+    },
+    "sinceDays": {
+      "title": "Look back (days)",
+      "type": "integer",
+      "default": 7,
+      "minimum": 1,
+      "maximum": 365,
+      "description": "Only filings from the last N days (1-365)."
+    },
+    "onlyNew": {
+      "title": "Only new filings",
+      "type": "boolean",
+      "default": true,
+      "description": "Skip filings a previous run with the same companies and form types already returned. Schedule the Actor (e.g. daily) to get only new filings each time. Turn off to get every filing in the look-back window."
+    }
+  },
+  "required": [
+    "companies"
+  ]
+}

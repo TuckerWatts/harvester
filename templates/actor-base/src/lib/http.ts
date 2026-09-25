@@ -56,9 +56,11 @@ export class PoliteClient {
         const { origin } = parseUrl(url);
         const { fetchFn, sleep, delayMs, maxAttempts, timeoutMs, userAgent, extraHeaders, log } = this.opts;
         for (let attempt = 1; ; attempt++) {
-            const wait = (this.lastRequestAt.get(origin) ?? 0) + delayMs - Date.now();
-            if (wait > 0) await sleep(wait);
-            this.lastRequestAt.set(origin, Date.now());
+            // Reserve the next slot before waiting, so concurrent callers queue instead of firing together.
+            const now = Date.now();
+            const slot = Math.max(now, (this.lastRequestAt.get(origin) ?? 0) + delayMs);
+            this.lastRequestAt.set(origin, slot);
+            if (slot > now) await sleep(slot - now);
             let res: Response;
             try {
                 res = await fetchFn(url, {

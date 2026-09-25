@@ -80,6 +80,16 @@ describe('PoliteClient', () => {
         expect(calls.filter((p) => p === '/robots.txt')).toHaveLength(1);
     });
 
+    it('spaces concurrent requests to one origin instead of firing them together', async () => {
+        const f = fakeFetch({ '/a': () => ({ body: {} }) });
+        const sleeps: number[] = [];
+        const c = new PoliteClient({ userAgent: 'test', delayMs: 1000, fetchFn: f.fetchFn, sleep: async (ms) => void sleeps.push(ms) });
+        await Promise.all([c.getJson('https://x.com/a'), c.getJson('https://x.com/a'), c.getJson('https://x.com/a')]);
+        expect(sleeps).toHaveLength(2);
+        expect(Math.min(...sleeps)).toBeGreaterThan(900);
+        expect(Math.max(...sleeps)).toBeGreaterThan(1900);
+    });
+
     it('maps a malformed URL to invalid_input', async () => {
         const { c } = client({});
         expect(await reasonOf(c.getJson('http://'))).toBe('invalid_input');

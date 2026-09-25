@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-filings-monitor",
+  "title": "SEC Filings Monitor — New EDGAR Filings for Your Watchlist",
+  "description": "New SEC EDGAR filings (8-K, 10-K, 10-Q, Form 4, S-1 and more) for a watchlist of tickers. Schedule it to get only filings since the last run, with 8-K items explained.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 128
+}

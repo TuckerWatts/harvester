@@ -1,0 +1,54 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "filing",
+          "error"
+        ],
+        "description": "Row kind. \"error\" rows (not charged) explain why a company has no data."
+      }
+    }
+  },
+  "views": {
+    "filings": {
+      "title": "Filings",
+      "transformation": {
+        "fields": [
+          "ticker",
+          "companyName",
+          "form",
+          "filingDate",
+          "acceptedAt",
+          "itemDescriptions",
+          "description",
+          "documentUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "documentUrl": {
+            "format": "link"
+          }
+        }
+      }
+    },
+    "errors": {
+      "title": "Errors",
+      "transformation": {
+        "fields": [
+          "target",
+          "reason",
+          "message"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

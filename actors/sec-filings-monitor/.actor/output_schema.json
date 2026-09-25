@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC Filings Monitor output",
+  "description": "Filing rows and free error rows in the default dataset, plus a per-company run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "All rows. Each row's \"type\" is \"filing\" or \"error\".",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "filingsTable": {
+      "type": "string",
+      "title": "Filings (table view)",
+      "description": "Key filing fields.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=filings"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Per-company status, result counts, and whether the max charge limit stopped the run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}
