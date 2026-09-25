@@ -1,0 +1,60 @@
+{
+ "hits": [
+  {
+   "comment_text": "deciduous seems like a great way to ensure there is no space left in context for useful work.<p>Problem with all these automatic memory managment tools is that they can&#x27;t reliably classify if something is useful or not. Once it start using some tool it will heavily become biased towards using that tool during that session. First you will have decision to use postgres as a database, by the end of session it will start saving &quot;decided to use SELECT query for this method because that is how you pull data out of database&quot;.",
+   "created_at": "2026-09-25T18:19:30Z",
+   "created_at_i": 1790360370,
+   "objectID": "49848112",
+   "parent_id": 49846721,
+   "story_id": 49846391,
+   "story_title": "Jevmem \u2013 automatic project memory for Claude Code, built on Jev",
+   "story_url": "https://github.com/Avinash-jetwani/jevmem",
+   "updated_at": "2026-09-25T19:17:11Z"
+  },
+  {
+   "comment_text": "My main critique would be that I dislike the ORM.<p>I&#x27;d personally like my ORMs (if I&#x27;m going to use them) to be closer and more explicit about the queries that I&#x27;m writing.  ORMs tend to add a lot of complexity for very little benefit.  SQLx is much closer to my cup of tea than Toasty.<p>Underlying DBs have different characteristics, so trying to make an abstraction layer for multiple dbs (including no-sql in the docs) means you are going to run into limitations and abstraction leaks that are hard to square.  Correctly using the likes of Dynamodb is very different from correctly using postgres, for example.",
+   "created_at": "2026-09-25T16:20:15Z",
+   "created_at_i": 1790353215,
+   "objectID": "49846581",
+   "parent_id": 49842332,
+   "story_id": 49842332,
+   "story_title": "Topcoat is pushing the boundary of server applications with Rust",
+   "story_url": "https://tokio.rs/blog/2026-09-24-topcoat-server-applications",
+   "updated_at": "2026-09-25T17:40:27Z"
+  },
+  {
+   "comment_text": "The copyright that Oracle has entitles it to offer a license with the conditions it wants. They&#x27;ve had that condition in their license for decades.<p>You are not forced to accept them.<p>Back in the late 90s, Oracle RDBMS was the &quot;won&#x27;t get fired for buying&quot; RDBMS. It&#x27;s been downhill ever since. Once Postgres got partitions, it was over.<p>Oracle still had a market for high availability clusters for a while, but the increasing performance of single servers and SANs and finally cloud services made that redundant.<p>So Oracle have spent the last 20 years being bastards about licensing, squeezing their existing customers while the customers do their best to migrate somewhere else.",
+   "created_at": "2026-09-25T14:48:21Z",
+   "created_at_i": 1790347701,
+   "objectID": "49845450",
+   "parent_id": 49843511,
+   "story_id": 49842483,
+   "story_title": "Oracle on the hook to pay data centre investors even if site has no electricity",
+   "story_url": "https://www.ft.com/content/a96bf05a-a299-4d6a-a753-b298dd0f4016",
+   "updated_at": "2026-09-25T18:38:12Z"
+  },
+  {
+   "comment_text": "The foundations yes, the rest only if you never change between RDMS products.<p>On my 50s, learnt SQL around 1996, have used SQL across Access, Informix, DB2, Sybase SQL Server, MS SQL Server, Oracle, MySQL, Postgres, PrestoDB, Neo4j.",
+   "created_at": "2026-09-25T12:02:42Z",
+   "created_at_i": 1790337762,
+   "objectID": "49843433",
+   "parent_id": 49841885,
+   "story_id": 49817680,
+   "story_title": "Rails World 2026 Opening Keynote [video]",
+   "story_url": "https://www.youtube.com/watch?v=vDjW_dRyKXY",
+   "updated_at": "2026-09-25T17:35:57Z"
+  },
+  {
+   "comment_text": "Yeah, honestly, I&#x27;m wondering, not even <i>why</i> people are against plan-mode, but <i>how</i> they&#x27;re getting stuff done without it.<p>Maybe it&#x27;s me (it usually is), but I don&#x27;t give an LLM small tasks that a human could knock out in a half-day. I give them big tasks, stuff that would take a human a few months to a year - and then I ask it to give me a plan, as a living document, and we spend a good hour or two iterating over the plan.<p>Then, when its finally at the point where I&#x27;m happy with the plan, and I&#x27;ve talked it down from wherever it first wanted to go, or pointed out that we don&#x27;t need to be all-things-to-all-(wo)men and focus is important, I get it to start going through it.<p>Likewise, I get it to maintain TODO.md with lists of known bugs, separate lists of future-features, and again, I make a rule that this file must be updated whenever something material changes. I just asked Claude &quot;where are we ?&quot; and got back stuff like:<p>The ## Still-open detail section lists two items:<p>- Task #1070: the ported back end doesn&#x27;t fold offsets into vector loads, so it emits an extra add on 11 files (from 892) at -O3. The output is correct, just longer.<p>- Task #1080: array sizes must constant-fold. For example, u8 buf[EVSZ * MAXEV] is rejected because size expressions only accept a literal.<p>This is for &#x27;xc&#x27; [1] - a compiler for an Objective-C-like language (but without the excessive []). The language has ARC, blocks and bound-functions&#x2F;methods named &#x27;block&#x27; and &#x27;callback&#x27;, automatic parsing of DWARF data so you can #use a shared-object, so there&#x27;s no header files - just read enums&#x2F;types&#x2F;functions&#x2F;methods from the shared object. It&#x27;s a cross-compiler, runs on mac,windows,linux and creates executables for mac,windows,linux,ios,android,WASM (amongst others). I have a binary running on my iPhone which was written on, and signed on a Linux box - no Apple software used at all. Oh, and it produces code that is very comparable to clang in speed on both arm64 and x86_64.<p>You can appreciate it&#x27;s a reasonably large project. It&#x27;s taken actual months(!) [grin] for me to get working. Months! There&#x27;s no way I&#x27;d approach a problem like this without detailed plans of what I wanted the language to do, where we were going with it<p>FWIW, &quot;I&quot; wrote blewit.net [2] entirely in xc - both the server back-end (#use &lt;psql&gt; was very useful for binding to Postgres) and the WASM client - which share classes between client and back end, to make it very difficult to get out-of-step between them. No Apache (#use &lt;tls&gt;), no scripting, just a lean-and-mean daemon talking to postgres via valkey (#use &lt;valkey&gt;) - a reddis-alike. Oh yeah, blewit.net has a plan too. Actually it has lots of planning :)<p>1: <a href=\"https:&#x2F;&#x2F;compile-xc.org&#x2F;compiler&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;compile-xc.org&#x2F;compiler&#x2F;</a><p>2: <a href=\"https:&#x2F;&#x2F;blewit.net&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;blewit.net&#x2F;</a>",
+   "created_at": "2026-09-25T08:37:00Z",
+   "created_at_i": 1790325420,
+   "objectID": "49841767",
+   "parent_id": 49841243,
+   "story_id": 49840054,
+   "story_title": "Plan Mode Is Dead",
+   "story_url": "https://www.aymannadeem.com/artificial/intelligence,/developer/tools/2026/09/24/plan-mode-is-dead.html",
+   "updated_at": "2026-09-25T08:38:41Z"
+  }
+ ],
+ "nbHits": 20
+}

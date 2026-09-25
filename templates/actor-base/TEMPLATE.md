@@ -18,6 +18,7 @@ Then work through every `TODO` (`grep -rn TODO actors/<name>`).
 | `src/lib/http.ts` | `PoliteClient`: per-origin rate limit, retries with `Retry-After`, timeout, robots.txt, and HTTP failures mapped to `TargetError` reasons. |
 | `src/lib/charge.ts` | `Charger`: pushes rows one PPE event each, never past the user's max charge; sets `exhausted` so the run stops cleanly. |
 | `src/lib/runner.ts` | `runTargets`: bounded concurrency, free `error` rows for `TargetError`s, status messages. `finish`: writes `OUTPUT` and the final status line. |
+| `src/lib/seen.ts` | Delivered-item memory for monitors: `unseen` filters, `markSeen` records what was pushed and prunes old entries, `seenKey` scopes it to the run's settings. |
 | `src/lib/errors.ts` | `TargetError` and the base reason codes. |
 | `src/lib/robots.ts` | robots.txt matcher (longest match, `*` and `$`). |
 | `test/` | Fixture-based unit tests for the libs, plus `smoke.test.ts` (live, `npm run smoke`). |

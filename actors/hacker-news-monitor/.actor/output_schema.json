@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Hacker News Monitor output",
+  "description": "Mention rows and free error rows in the default dataset, plus a per-keyword run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "All rows. Each row's \"type\" is \"mention\" or \"error\".",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "mentionsTable": {
+      "type": "string",
+      "title": "Mentions (table view)",
+      "description": "Key mention fields.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=mentions"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Per-keyword status, result counts, and whether the max charge limit stopped the run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

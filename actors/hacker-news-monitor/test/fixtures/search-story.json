@@ -1,0 +1,60 @@
+{
+ "hits": [
+  {
+   "created_at": "2026-09-25T09:58:39Z",
+   "created_at_i": 1790330319,
+   "num_comments": 0,
+   "objectID": "49842328",
+   "points": 1,
+   "story_id": 49842328,
+   "title": "Dimitri Fontaine: Ten years of Postgres logical replication",
+   "updated_at": "2026-09-25T10:01:26Z",
+   "url": "https://tapoueh.org/blog/2026/09/ten-years-of-postgres-logical-replication/"
+  },
+  {
+   "created_at": "2026-09-25T05:49:26Z",
+   "created_at_i": 1790315366,
+   "num_comments": 0,
+   "objectID": "49840594",
+   "points": 4,
+   "story_id": 49840594,
+   "title": "700 MB/s of Kafka throughput, on Postgres",
+   "updated_at": "2026-09-25T06:51:55Z",
+   "url": "https://rynr.dev/blog/700mbskafgres/"
+  },
+  {
+   "created_at": "2026-09-24T18:43:52Z",
+   "created_at_i": 1790275432,
+   "num_comments": 0,
+   "objectID": "49835096",
+   "points": 1,
+   "story_id": 49835096,
+   "title": "Postgres SELECT DISTINCT Does Not Scale",
+   "updated_at": "2026-09-24T18:46:54Z",
+   "url": "https://www.dbos.dev/blog/postgres-select-distinct-does-not-scale"
+  },
+  {
+   "created_at": "2026-09-24T17:37:57Z",
+   "created_at_i": 1790271477,
+   "num_comments": 1,
+   "objectID": "49834132",
+   "points": 2,
+   "story_id": 49834132,
+   "story_text": "Every DB Client I&#x27;ve used so far falls into two categories:\nMemory hogs (DBeaver, Beekeeper, Datagrip)\nBetter but paid (TablePlus)<p>I switched to zed from vscode some years back and while my code editor got fast, my db client was always the bottle neck.<p>I had known about GPUI so started building a DB Client in it, to start with I just made it for my own use but kept on adding features so it now has most of the feature you&#x27;d expect from a DB client. Is incredibly fast and very memory efficient.<p>It supports postgres, mysql and sqlite but we&#x27;ll be adding more DB engines soon!<p>In the readme you can find a video of how fast it is, it scrolls at 120fps scrolling through a grid with 1 million rows. Same load that DBeaver crashes the tab at. It also opens at half a bounce on mac.<p>Give it a try! There is no plan to make it paid, ever. Feedback and bug reports are very welcome.",
+   "title": "DBDelve: Fast and modern DB Client made in Rust and gpui",
+   "updated_at": "2026-09-25T06:14:54Z"
+  },
+  {
+   "created_at": "2026-09-24T13:51:31Z",
+   "created_at_i": 1790257891,
+   "num_comments": 0,
+   "objectID": "49830580",
+   "points": 1,
+   "story_id": 49830580,
+   "title": "WalShadow: Replicating Postgres from Physical WAL",
+   "updated_at": "2026-09-24T13:53:08Z",
+   "url": "https://thebuild.com/blog/the-shadow-knows/"
+  }
+ ],
+ "nbHits": 11
+}

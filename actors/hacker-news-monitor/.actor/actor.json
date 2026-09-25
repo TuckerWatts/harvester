@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "hacker-news-monitor",
+  "title": "Hacker News Monitor — Keyword Alerts for Stories & Comments",
+  "description": "Get new Hacker News stories and comments that mention your brand, product, or competitors. Exact-phrase matching, and scheduled runs return only mentions you haven't seen.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 128
+}

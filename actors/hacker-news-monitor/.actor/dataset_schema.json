@@ -1,0 +1,58 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "mention",
+          "error"
+        ],
+        "description": "Row kind. \"error\" rows (not charged) explain why a keyword has no data."
+      }
+    }
+  },
+  "views": {
+    "mentions": {
+      "title": "Mentions",
+      "transformation": {
+        "fields": [
+          "keyword",
+          "kind",
+          "title",
+          "text",
+          "points",
+          "numComments",
+          "hnUrl",
+          "url",
+          "createdAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "hnUrl": {
+            "format": "link"
+          },
+          "url": {
+            "format": "link"
+          }
+        }
+      }
+    },
+    "errors": {
+      "title": "Errors",
+      "transformation": {
+        "fields": [
+          "target",
+          "reason",
+          "message"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

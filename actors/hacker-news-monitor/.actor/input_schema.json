@@ -1,0 +1,59 @@
+{
+  "title": "Hacker News Monitor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Words or phrases to watch for, e.g. your product, company, or competitors. Each is matched as an exact phrase (case-insensitive, no fuzzy matching). Up to 20 per run.",
+      "prefill": [
+        "postgres",
+        "open source"
+      ],
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "searchIn": {
+      "title": "Search in",
+      "type": "string",
+      "editor": "select",
+      "default": "both",
+      "enum": [
+        "both",
+        "stories",
+        "comments"
+      ],
+      "enumTitles": [
+        "Stories and comments",
+        "Stories only",
+        "Comments only"
+      ],
+      "description": "Which Hacker News items to search."
+    },
+    "sinceHours": {
+      "title": "Look back (hours)",
+      "type": "integer",
+      "default": 24,
+      "minimum": 1,
+      "maximum": 720,
+      "description": "Only items posted in the last N hours (1-720, i.e. up to 30 days)."
+    },
+    "minPoints": {
+      "title": "Minimum story points (optional)",
+      "type": "integer",
+      "minimum": 1,
+      "description": "Only stories with at least this many points. Does not filter comments."
+    },
+    "onlyNew": {
+      "title": "Only new mentions",
+      "type": "boolean",
+      "default": true,
+      "description": "Skip items a previous run with the same keywords already returned. Schedule the Actor (e.g. hourly or daily) to get only new mentions. Turn off to get everything in the look-back window."
+    }
+  },
+  "required": [
+    "keywords"
+  ]
+}
