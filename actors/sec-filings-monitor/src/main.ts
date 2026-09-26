@@ -38,6 +38,7 @@ const filter = { formTypes, includeAmendments, since: addDays(today, -sinceDays)
 
 // The SEC asks automated clients to identify themselves with a contact. Set SEC_CONTACT_EMAIL on the Actor.
 const contact = process.env.SEC_CONTACT_EMAIL;
+if (!contact) log.warning('SEC_CONTACT_EMAIL is not set; the SEC asks automated clients to include a contact email.');
 const http = new PoliteClient({
     userAgent: `HarvestWorks SecFilingsMonitor/0.1 (+https://apify.com/harvestworks/sec-filings-monitor${contact ? `; ${contact}` : ''})`,
     delayMs: 150, // ~6.7 requests/second per host, under the SEC's 10/second limit
