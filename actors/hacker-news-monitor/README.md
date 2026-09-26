@@ -69,7 +69,7 @@ For comments, `kind` is `"comment"`, `text` is the comment as plain text, `title
 
 ## Pricing
 
-Pay per event: TODO `$X per 1,000 mentions`, plus a small start fee per run. `error` rows are free, and with `onlyNew` you never pay twice for the same mention.
+Pay per event: **$2 per 1,000 mentions** ($0.002 each), plus $0.002 per run start. `error` rows are free, and with `onlyNew` you never pay twice for the same mention.
 
 Set a **maximum charge per run** to cap spending. When the run reaches it, it stops cleanly and says so. Mentions that didn't fit are returned on the next run.
 

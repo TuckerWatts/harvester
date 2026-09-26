@@ -78,7 +78,7 @@ One row per filing, newest first per company:
 
 ## Pricing
 
-Pay per event: TODO `$X per 1,000 filings`, plus a small start fee per run. `error` rows are free, and with `onlyNew` you never pay twice for the same filing.
+Pay per event: **$3 per 1,000 filings** ($0.003 each), plus $0.002 per run start. `error` rows are free, and with `onlyNew` you never pay twice for the same filing.
 
 Set a **maximum charge per run** to cap spending. When the run reaches it, it stops cleanly and says so. Filings that didn't fit are returned on the next run.
 
