@@ -19,12 +19,7 @@
       "title": "Form types (optional)",
       "type": "array",
       "editor": "stringList",
-      "description": "Only these forms, e.g. \"8-K\", \"10-K\", \"10-Q\", \"4\", \"S-1\", \"13F-HR\". Leave empty for every form type.",
-      "prefill": [
-        "8-K",
-        "10-K",
-        "10-Q"
-      ]
+      "description": "Only these forms, e.g. \"8-K\", \"10-K\", \"10-Q\", \"4\", \"S-1\", \"13F-HR\". Leave empty for every form type."
     },
     "includeAmendments": {
       "title": "Include amendments",
@@ -38,13 +33,15 @@
       "default": 7,
       "minimum": 1,
       "maximum": 365,
-      "description": "Only filings from the last N days (1-365)."
+      "description": "Only filings from the last N days (1-365).",
+      "prefill": 30
     },
     "onlyNew": {
       "title": "Only new filings",
       "type": "boolean",
       "default": true,
-      "description": "Skip filings a previous run with the same companies and form types already returned. Schedule the Actor (e.g. daily) to get only new filings each time. Turn off to get every filing in the look-back window."
+      "description": "Skip filings a previous run with the same companies and form types already returned. On by default for API calls and schedules; unchecked in this form so a first try shows results. Turn it on when you schedule the Actor (e.g. daily) to get only new filings each time.",
+      "prefill": false
     }
   },
   "required": [

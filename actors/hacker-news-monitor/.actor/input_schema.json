@@ -38,7 +38,8 @@
       "default": 24,
       "minimum": 1,
       "maximum": 720,
-      "description": "Only items posted in the last N hours (1-720, i.e. up to 30 days)."
+      "description": "Only items posted in the last N hours (1-720, i.e. up to 30 days).",
+      "prefill": 24
     },
     "minPoints": {
       "title": "Minimum story points (optional)",
@@ -50,7 +51,8 @@
       "title": "Only new mentions",
       "type": "boolean",
       "default": true,
-      "description": "Skip items a previous run with the same keywords already returned. Schedule the Actor (e.g. hourly or daily) to get only new mentions. Turn off to get everything in the look-back window."
+      "description": "Skip items a previous run with the same keywords already returned. On by default for API calls and schedules; unchecked in this form so a first try shows results. Turn it on when you schedule the Actor (e.g. hourly or daily) to get only new mentions.",
+      "prefill": false
     }
   },
   "required": [
