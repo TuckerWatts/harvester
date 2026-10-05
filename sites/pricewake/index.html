@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricewake — competitor price alerts for Shopify stores</title>
+<meta name="description" content="A daily email when competing Shopify stores drop prices, restock, or launch products. Exact data from each store's own product feed. Free during beta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#16181d;--muted:#5d6370;--line:#e6e3dc;--accent:#0f7a55;--accent-ink:#fff;--down:#0f7a55;--up:#b4462b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--card:#1b1e23;--ink:#eceae5;--muted:#a3a8b2;--line:#2c3037;--accent:#3fbf8c;--accent-ink:#08130e;--down:#3fbf8c;--up:#f08a6e}}
+:root[data-theme="dark"]{--bg:#121417;--card:#1b1e23;--ink:#eceae5;--muted:#a3a8b2;--line:#2c3037;--accent:#3fbf8c;--accent-ink:#08130e;--down:#3fbf8c;--up:#f08a6e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{padding:20px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:700;letter-spacing:-.02em;font-size:19px}
+.logo span{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:40px 0 64px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px}
+.lede{font-size:18px;color:var(--muted);margin:0 0 28px;max-width:34em}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:600;padding:13px 22px;border-radius:10px;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.small{font-size:14px;color:var(--muted)}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 12px 40px -18px rgba(0,0,0,.25)}
+.mail .meta{font-size:12px;color:var(--muted)}
+.mail h3{margin:2px 0 14px;font-size:17px}
+.mail h4{margin:14px 0 4px;font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.mail table{width:100%;border-collapse:collapse;font-size:14px}
+.mail td{padding:6px 0;border-bottom:1px solid var(--line)}
+.mail td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+.d{color:var(--down);font-weight:600}.u{color:var(--up);font-weight:600}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;letter-spacing:-.02em;margin:0 0 24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid3 h3{font-size:17px;margin:0 0 6px}.grid3 p{margin:0;color:var(--muted)}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px;margin-bottom:10px}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:720px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.plan .p{font-size:34px;font-weight:700;letter-spacing:-.02em}.plan .p small{font-size:15px;font-weight:500;color:var(--muted)}
+.plan ul{padding-left:18px;margin:12px 0 0;color:var(--muted)}
+.honest li{margin-bottom:8px}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:620px;display:grid;gap:16px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+label span{font-weight:400;color:var(--muted);font-size:13px}
+input,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
+legend{font-weight:600;font-size:15px;margin-bottom:6px}
+fieldset label{font-weight:400;display:flex;gap:8px;align-items:center}
+fieldset input{width:auto}
+#thanks{display:none;font-size:18px}
+footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media (max-width:820px){.hero{grid-template-columns:1fr;gap:32px;padding-top:16px}.grid3,.plans{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">Price<span>wake</span></div><a class="small" href="#join">Join the beta</a></header>
+
+<div class="hero">
+  <div>
+    <h1>Know the morning your competitors change their prices.</h1>
+    <p class="lede">One short email a day: which competing Shopify stores dropped prices, started a sale, restocked, or launched something new. Exact numbers from each store's own product feed, not guesses scraped from web pages.</p>
+    <a class="btn" href="#join">Get early access, free</a>
+    <p class="small" style="margin-top:12px">Free during beta. No app to install and no access to your store needed.</p>
+  </div>
+  <div class="mail" aria-label="Example daily digest">
+    <div class="meta">Example digest · Tuesday 7:00 am</div>
+    <h3>5 competitor changes, 3 price drops</h3>
+    <div class="meta" style="font-weight:600;color:var(--ink)">Northfield Outfitters</div>
+    <h4>Price drops</h4>
+    <table>
+      <tr><td>Merino Crew — M</td><td>$89.00 → <span class="d">$64.00</span> −28%</td></tr>
+      <tr><td>Trail Runner 2 — 10</td><td>$140.00 → <span class="d">$119.00</span> −15%</td></tr>
+      <tr><td>Packable Down Vest</td><td>$120.00 → <span class="d">$99.00</span> −18%</td></tr>
+    </table>
+    <h4>New products</h4>
+    <table><tr><td>Winter Shell Jacket</td><td>$210.00</td></tr></table>
+    <h4>Back in stock</h4>
+    <table><tr><td>Wool Beanie — Charcoal</td><td>$32.00</td></tr></table>
+  </div>
+</div>
+
+<section>
+  <h2>How it works</h2>
+  <div class="grid3">
+    <div><div class="n">1</div><h3>Tell us who to watch</h3><p>Paste your competitors' store addresses. That's the whole setup.</p></div>
+    <div><div class="n">2</div><h3>We check every day</h3><p>We read each store's public product list: every product, variant, price and stock status.</p></div>
+    <div><div class="n">3</div><h3>You get only what changed</h3><p>Price drops, increases, restocks, sell-outs, launches and removals, with links. Quiet days are one line.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Planned pricing</h2>
+  <div class="plans">
+    <div class="plan"><div class="small">Starter</div><div class="p">$12<small>/month</small></div><ul><li>Up to 5 competitor stores</li><li>Daily digest</li><li>Every product and variant</li></ul></div>
+    <div class="plan"><div class="small">Growth</div><div class="p">$29<small>/month</small></div><ul><li>Up to 20 competitor stores</li><li>Checks every 6 hours</li><li>CSV export and Slack alerts</li></ul></div>
+  </div>
+  <p class="small" style="margin-top:16px">Beta members keep the free plan until launch, then get 50% off for life.</p>
+</section>
+
+<section>
+  <h2>What it does and doesn't do</h2>
+  <ul class="honest">
+    <li><b>Works for competitors on Shopify.</b> Most direct-to-consumer brands are. When you sign up, we check each store and tell you which ones we can watch.</li>
+    <li><b>Accurate by design.</b> We read the store's own product data, so a price is the real price, including each variant.</li>
+    <li><b>Doesn't change your prices.</b> You see the moves and decide what to do. No repricing robots.</li>
+    <li><b>Public information only.</b> We read what any shopper can see, at a polite pace.</li>
+  </ul>
+</section>
+
+<section id="join">
+  <h2>Join the free beta</h2>
+  <form id="f" novalidate>
+    <label>Work email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Your store<span>So we know what you sell. Optional.</span><input name="store" placeholder="yourstore.com"></label>
+    <label>Competitors to watch<span>Up to 5 store addresses, one per line.</span><textarea name="competitors" required placeholder="rivalbrand.com&#10;anotherrival.com"></textarea></label>
+    <fieldset><legend>After the beta, would you pay $12/month for this?</legend>
+      <label><input type="radio" name="would_pay" value="yes" required> Yes</label>
+      <label><input type="radio" name="would_pay" value="maybe"> Maybe, depends on the results</label>
+      <label><input type="radio" name="would_pay" value="no"> No, only if free</label>
+    </fieldset>
+    <label>What do you use for this today?<span>Optional: a tool, a spreadsheet, nothing.</span><input name="current_tool"></label>
+    <div><button class="btn" type="submit">Start watching my competitors</button></div>
+    <p class="small" id="err" role="alert"></p>
+  </form>
+  <p id="thanks">Thanks, you're in. Your first digest arrives within two days. We'll email you from this address if any store can't be watched.</p>
+</section>
+
+<footer>Pricewake is an independent product, not affiliated with Shopify. We use your email only to send your digest and beta updates. Unsubscribe from any email.</footer>
+</div>
+<script>
+// Where sign-ups are POSTed (JSON). Set this before deploying.
+var FORM_ENDPOINT = "";
+var f = document.getElementById('f'), err = document.getElementById('err');
+f.addEventListener('submit', function (e) {
+  e.preventDefault();
+  err.textContent = '';
+  if (!f.checkValidity()) { err.textContent = 'Please add your email, at least one competitor, and an answer to the pricing question.'; return; }
+  var data = Object.fromEntries(new FormData(f).entries());
+  data.submitted_at = new Date().toISOString();
+  if (!FORM_ENDPOINT) { err.textContent = 'Sign-ups are not open yet.'; return; }
+  fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); f.style.display = 'none'; document.getElementById('thanks').style.display = 'block'; })
+    .catch(function () { err.textContent = 'Something went wrong. Please try again in a minute.'; });
+});
+</script>
+</body>
+</html>

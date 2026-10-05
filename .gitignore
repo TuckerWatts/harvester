@@ -9,3 +9,4 @@ data/*.ndjson
 !data/.gitkeep
 *.log
 .DS_Store
+data/rival-digest/
