@@ -10,3 +10,4 @@ data/*.ndjson
 *.log
 .DS_Store
 data/rival-digest/
+.wrangler/
