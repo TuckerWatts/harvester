@@ -122,6 +122,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px soli
       <label><input type="radio" name="would_pay" value="no"> No, only if free</label>
     </fieldset>
     <label>What do you use for this today?<span>Optional: a tool, a spreadsheet, nothing.</span><input name="current_tool"></label>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <div><button class="btn" type="submit">Start watching my competitors</button></div>
     <p class="small" id="err" role="alert"></p>
   </form>
@@ -140,6 +141,7 @@ f.addEventListener('submit', function (e) {
   if (!f.checkValidity()) { err.textContent = 'Please add your email, at least one competitor, and an answer to the pricing question.'; return; }
   var data = Object.fromEntries(new FormData(f).entries());
   data.submitted_at = new Date().toISOString();
+  data._subject = 'New Pricewake sign-up: ' + data.email;
   if (!FORM_ENDPOINT) { err.textContent = 'Sign-ups are not open yet.'; return; }
   fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
     .then(function (r) { if (!r.ok) throw new Error(r.status); f.style.display = 'none'; document.getElementById('thanks').style.display = 'block'; })
