@@ -1,9 +1,19 @@
-import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { FetchFn } from '../../../actors/shopify-store-monitor/src/shopify.js';
-import { checkStore, runDigest, storeKey, validateSubscribers, type RunOptions } from '../src/run.js';
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { Snapshot } from '../src/shopify/diff.js';
+import type { FetchFn } from '../src/shopify/shopify.js';
+import { checkStore, runDigest, storeKey, validateSubscribers, type RunOptions, type StateStore } from '../src/run.js';
+
+class MemoryState implements StateStore {
+    snaps = new Map<string, Snapshot>();
+    shrink = new Set<string>();
+    async getSnapshot(k: string) { return structuredClone(this.snaps.get(k) ?? null); }
+    async putSnapshot(k: string, s: Snapshot) { this.snaps.set(k, structuredClone(s)); }
+    async getShrink(k: string) { return this.shrink.has(k); }
+    async setShrink(k: string, on: boolean) { if (on) this.shrink.add(k); else this.shrink.delete(k); }
+}
+
+const T1 = 'a'.repeat(32);
+const T2 = 'b'.repeat(32);
 
 interface FakeProduct { id: number; price: number; available?: boolean }
 
@@ -50,15 +60,14 @@ const raw = (p: FakeProduct) => ({
 
 const catalog = (n: number, price = 10): FakeProduct[] => Array.from({ length: n }, (_, i) => ({ id: i + 1, price }));
 
-let dataDir: string;
+let state: MemoryState;
 let web: FakeWeb;
-const opts = (now = '2026-10-06T07:00:00Z'): RunOptions => ({ dataDir, now, fetchFn: web.fetchFn, delayMs: 0, sleep: async () => {} });
+const opts = (now = '2026-10-06T07:00:00Z'): RunOptions => ({ state, now, fetchFn: web.fetchFn, delayMs: 0, sleep: async () => {} });
 
-beforeEach(async () => {
-    dataDir = await mkdtemp(join(tmpdir(), 'rival-digest-'));
+beforeEach(() => {
+    state = new MemoryState();
     web = new FakeWeb();
 });
-afterEach(() => rm(dataDir, { recursive: true, force: true }));
 
 describe('storeKey', () => {
     it('treats scheme, case, www and paths as the same store', () => {
@@ -121,58 +130,46 @@ describe('runDigest', () => {
     it('checks a store once even when subscribers spell it differently, and both see the changes', async () => {
         web.catalogs.set('rival.com', catalog(2));
         const subs = [
-            { id: 'a', email: 'a@x.com', competitors: ['rival.com'] },
-            { id: 'b', email: 'b@x.com', competitors: ['https://WWW.rival.com/'] },
+            { token: T1, competitors: ['rival.com'] },
+            { token: T2, competitors: ['https://WWW.rival.com/'] },
         ];
         await runDigest(subs, opts('2026-10-06T07:00:00Z'));
 
         web.catalogs.set('rival.com', [{ id: 1, price: 5 }, { id: 2, price: 10 }]);
         web.fetches = [];
-        const files = await runDigest(subs, opts('2026-10-07T07:00:00Z'));
-        expect(files.map((f) => f.changes)).toEqual([1, 1]);
+        const digests = await runDigest(subs, opts('2026-10-07T07:00:00Z'));
+        expect(digests.map((d) => [d.token, d.date, d.changes])).toEqual([[T1, '2026-10-07', 1], [T2, '2026-10-07', 1]]);
+        expect(digests[0]!.html).toContain('Price drops (1)');
         expect(web.fetches.filter((f) => f === 'rival.com/meta.json')).toHaveLength(1);
-    });
-
-    it('never overwrites an earlier digest from the same day', async () => {
-        web.catalogs.set('rival.com', catalog(2));
-        const subs = [{ id: 'a', email: 'a@x.com', competitors: ['rival.com'] }];
-        await runDigest(subs, opts('2026-10-06T07:00:00Z'));
-
-        web.catalogs.set('rival.com', [{ id: 1, price: 5 }, { id: 2, price: 10 }]);
-        const [morning] = await runDigest(subs, opts('2026-10-07T07:00:00Z'));
-        const [rerun] = await runDigest(subs, opts('2026-10-07T09:00:00Z'));
-
-        expect(morning!.changes).toBe(1);
-        expect(rerun!.changes).toBe(0);
-        expect(await readdir(join(dataDir, 'out', '2026-10-07'))).toEqual(['a-2.html', 'a.html']);
-        expect(await readFile(morning!.file, 'utf8')).toContain('Price drops (1)');
     });
 
     it('reports an invalid store URL in the digest without failing the run', async () => {
         web.catalogs.set('rival.com', catalog(1));
-        const [f] = await runDigest([{ id: 'a', email: 'a@x.com', competitors: ['not a url', 'rival.com'] }], opts());
-        const html = await readFile(f!.file, 'utf8');
-        expect(html).toContain("Couldn't check this store");
-        expect(html).toContain('Now watching 1 products');
+        const [d] = await runDigest([{ token: T1, competitors: ['not a url', 'rival.com'] }], opts());
+        expect(d!.html).toContain("Couldn't check this store");
+        expect(d!.html).toContain('Now watching 1 products');
     });
 });
 
 describe('validateSubscribers', () => {
     it('keeps valid entries and names each bad one', () => {
         const { subs, errors } = validateSubscribers([
-            { id: 'ok', email: 'a@x.com', competitors: ['r.com'] },
-            { id: '../evil', email: 'a@x.com', competitors: ['r.com'] },
-            { id: 'ok', email: 'b@x.com', competitors: ['r.com'] },
-            { id: 'noemail', competitors: ['r.com'] },
-            { id: 'nocomp', email: 'a@x.com', competitors: [] },
+            { token: T1, competitors: ['r.com'] },
+            { token: '../evil', competitors: ['r.com'] },
+            { token: T1, competitors: ['r.com'] },
+            { token: T2, competitors: [] },
             null,
         ]);
-        expect(subs.map((s) => s.id)).toEqual(['ok']);
-        expect(errors).toHaveLength(5);
-        expect(errors[1]).toMatch(/#3 \("ok"\): duplicate id/);
+        expect(subs.map((s) => s.token)).toEqual([T1]);
+        expect(errors).toEqual([
+            'Subscriber #2: invalid token.',
+            'Subscriber #3: duplicate token.',
+            'Subscriber #4: "competitors" must be a non-empty list of store URLs.',
+            'Subscriber #5: not an object.',
+        ]);
     });
 
-    it('rejects a non-array file', () => {
+    it('rejects a non-array response', () => {
         expect(validateSubscribers({}).errors).toEqual(['Expected a JSON array of subscribers.']);
     });
 });

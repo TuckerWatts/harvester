@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "pricewake-digest",
+  "title": "Pricewake Daily Digest (private)",
+  "description": "Private backend job for pricewake.pages.dev: checks subscribers' competitor Shopify stores and posts their daily digests. Not for public use.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "environmentVariables": {
+    "PRICEWAKE_API_URL": "https://pricewake.pages.dev",
+    "PRICEWAKE_ADMIN_SECRET": "@pricewakeAdminSecret"
+  },
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 128
+}

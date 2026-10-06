@@ -1,7 +1,7 @@
 // Renders one subscriber's competitor changes as a self-contained HTML email.
 // Pure: no I/O, so it can be tested with fixtures.
 
-import type { ChangeRecord, ChangeType } from '../../../actors/shopify-store-monitor/src/types.js';
+import type { ChangeRecord, ChangeType } from './shopify/types.js';
 
 export interface StoreResult {
     domain: string;
@@ -73,8 +73,9 @@ export function countChanges(stores: StoreResult[]): number {
 export function renderDigest(stores: StoreResult[], date: string): { subject: string; html: string } {
     const total = countChanges(stores);
     const drops = stores.reduce((n, s) => n + s.changes.filter((c) => c.changeType === 'price_drop').length, 0);
+    const started = stores.some((s) => s.baseline);
     const subject = total === 0
-        ? `No competitor changes · ${date}`
+        ? (started ? `Now watching your competitors · ${date}` : `No competitor changes · ${date}`)
         : `${total} competitor change${total === 1 ? '' : 's'}${drops ? `, ${drops} price drop${drops === 1 ? '' : 's'}` : ''} · ${date}`;
 
     const blocks = stores.map((s) => {

@@ -1,23 +1,29 @@
 // Digest run logic: check each competitor store once, diff against its last snapshot,
-// and write one HTML digest per subscriber. I/O goes through `dataDir` and `fetchFn`
-// so tests can run it against fixtures.
+// and render one digest per subscriber. State goes through `StateStore` and HTTP through
+// `fetchFn`, so tests can run it in memory against a fake web.
 
-import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { diffSnapshots, toSnapshot, type Snapshot } from '../../../actors/shopify-store-monitor/src/diff.js';
-import { normalizeProduct } from '../../../actors/shopify-store-monitor/src/normalize.js';
-import { normalizeStoreUrl, ShopifyClient, type FetchFn } from '../../../actors/shopify-store-monitor/src/shopify.js';
-import { StoreError, type ProductRecord } from '../../../actors/shopify-store-monitor/src/types.js';
+import { diffSnapshots, toSnapshot, type Snapshot } from './shopify/diff.js';
+import { normalizeProduct } from './shopify/normalize.js';
+import { normalizeStoreUrl, ShopifyClient, type FetchFn } from './shopify/shopify.js';
+import { StoreError, type ProductRecord } from './shopify/types.js';
 import { countChanges, renderDigest, type StoreResult } from './render.js';
 
 export interface Subscriber {
-    id: string;
-    email: string;
+    token: string;
     competitors: string[];
 }
 
+/** Per-store state that survives between runs. */
+export interface StateStore {
+    getSnapshot(key: string): Promise<Snapshot | null>;
+    putSnapshot(key: string, snap: Snapshot): Promise<void>;
+    /** Set when the last run saw a suspicious catalog drop for this store. */
+    getShrink(key: string): Promise<boolean>;
+    setShrink(key: string, on: boolean): Promise<void>;
+}
+
 export interface RunOptions {
-    dataDir: string;
+    state: StateStore;
     now: string;
     fetchFn?: FetchFn;
     delayMs?: number;
@@ -25,10 +31,11 @@ export interface RunOptions {
     log?: (msg: string) => void;
 }
 
-export interface DigestFile {
-    subscriber: Subscriber;
-    file: string;
+export interface Digest {
+    token: string;
+    date: string;
     subject: string;
+    html: string;
     changes: number;
 }
 
@@ -47,32 +54,20 @@ export function validateSubscribers(raw: unknown): { subs: Subscriber[]; errors:
     if (!Array.isArray(raw)) return { subs: [], errors: ['Expected a JSON array of subscribers.'] };
     const subs: Subscriber[] = [];
     const errors: string[] = [];
-    const ids = new Set<string>();
+    const tokens = new Set<string>();
     raw.forEach((s: Partial<Subscriber> | null, i) => {
-        const where = `Subscriber #${i + 1}${s && typeof s.id === 'string' ? ` ("${s.id}")` : ''}`;
+        const where = `Subscriber #${i + 1}`;
         if (!s || typeof s !== 'object') return void errors.push(`${where}: not an object.`);
-        if (typeof s.id !== 'string' || !/^[a-z0-9][a-z0-9_-]*$/i.test(s.id)) return void errors.push(`${where}: "id" must be letters, digits, - or _.`);
-        if (ids.has(s.id)) return void errors.push(`${where}: duplicate id.`);
-        if (typeof s.email !== 'string' || !s.email.includes('@')) return void errors.push(`${where}: missing or invalid "email".`);
+        if (typeof s.token !== 'string' || !/^[a-f0-9]{32}$/.test(s.token)) return void errors.push(`${where}: invalid token.`);
+        if (tokens.has(s.token)) return void errors.push(`${where}: duplicate token.`);
         if (!Array.isArray(s.competitors) || !s.competitors.length || !s.competitors.every((c) => typeof c === 'string')) {
             return void errors.push(`${where}: "competitors" must be a non-empty list of store URLs.`);
         }
-        ids.add(s.id);
-        subs.push({ id: s.id, email: s.email, competitors: s.competitors });
+        tokens.add(s.token);
+        subs.push({ token: s.token, competitors: s.competitors });
     });
     return { subs, errors };
 }
-
-async function readJson<T>(path: string): Promise<T | null> {
-    try {
-        return JSON.parse(await readFile(path, 'utf8')) as T;
-    } catch (e) {
-        if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null;
-        throw e;
-    }
-}
-
-const exists = (path: string) => access(path).then(() => true, () => false);
 
 /** Checks one store (by key) and updates its snapshot. Never throws for store problems. */
 export async function checkStore(key: string, opts: RunOptions): Promise<StoreResult> {
@@ -91,15 +86,11 @@ export async function checkStore(key: string, opts: RunOptions): Promise<StoreRe
         // A truncated walk would report the unseen tail as removed; keep the old snapshot instead.
         if (client.truncated) return fail('catalog too large to check fully', store.name, products.length);
 
-        const snapDir = join(opts.dataDir, 'snapshots');
-        const snapPath = join(snapDir, `${key}.json`);
-        const shrinkPath = join(snapDir, `${key}.shrink`);
-        const prev = await readJson<Snapshot>(snapPath);
+        const prev = await opts.state.getSnapshot(key);
         const prevCount = prev ? Object.keys(prev.products).length : 0;
         if (prev && products.length < prevCount * SHRINK_RATIO) {
-            if (!(await exists(shrinkPath))) {
-                await mkdir(snapDir, { recursive: true });
-                await writeFile(shrinkPath, String(products.length));
+            if (!(await opts.state.getShrink(key))) {
+                await opts.state.setShrink(key, true);
                 return fail(
                     `catalog dropped from ${prevCount} to ${products.length} products; treating it as a glitch and checking again next run`,
                     store.name, products.length,
@@ -107,11 +98,10 @@ export async function checkStore(key: string, opts: RunOptions): Promise<StoreRe
             }
             // Second run in a row with the smaller catalog: accept it as real.
         }
-        await rm(shrinkPath, { force: true });
+        if (await opts.state.getShrink(key)) await opts.state.setShrink(key, false);
 
         const next = toSnapshot(products, opts.now);
-        await mkdir(snapDir, { recursive: true });
-        await writeFile(snapPath, JSON.stringify(next));
+        await opts.state.putSnapshot(key, next);
         return {
             domain: key,
             name: store.name,
@@ -125,15 +115,7 @@ export async function checkStore(key: string, opts: RunOptions): Promise<StoreRe
     }
 }
 
-/** Picks a digest path that never overwrites an earlier digest from the same day. */
-async function freshPath(dir: string, id: string): Promise<string> {
-    for (let n = 1; ; n++) {
-        const file = join(dir, n === 1 ? `${id}.html` : `${id}-${n}.html`);
-        if (!(await exists(file))) return file;
-    }
-}
-
-export async function runDigest(subs: Subscriber[], opts: RunOptions): Promise<DigestFile[]> {
+export async function runDigest(subs: Subscriber[], opts: RunOptions): Promise<Digest[]> {
     // Group inputs by store key so each store is fetched and diffed exactly once per run;
     // checking it twice would diff against the snapshot this run just wrote.
     const keyOf = new Map<string, string | Error>();
@@ -153,19 +135,13 @@ export async function runDigest(subs: Subscriber[], opts: RunOptions): Promise<D
     }
 
     const date = opts.now.slice(0, 10);
-    const outDir = join(opts.dataDir, 'out', date);
-    await mkdir(outDir, { recursive: true });
-    const files: DigestFile[] = [];
-    for (const sub of subs) {
+    return subs.map((sub) => {
         const stores = sub.competitors.map((input): StoreResult => {
             const key = keyOf.get(input)!;
             if (typeof key === 'string') return results.get(key)!;
             return { domain: input, name: null, changes: [], baseline: false, productCount: 0, error: key.message };
         });
         const { subject, html } = renderDigest(stores, date);
-        const file = await freshPath(outDir, sub.id);
-        await writeFile(file, html);
-        files.push({ subscriber: sub, file, subject, changes: countChanges(stores) });
-    }
-    return files;
+        return { token: sub.token, date, subject, html, changes: countChanges(stores) };
+    });
 }

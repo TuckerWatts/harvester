@@ -1,0 +1,12 @@
+name = "pricewake"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-10-01"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "ec0fd5991cc04c429dd6e691771ea27e"
+
+[env.preview]
+[[env.preview.kv_namespaces]]
+binding = "KV"
+id = "7497f633236c4903b54c6a78e35572cd"
