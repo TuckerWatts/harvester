@@ -25,6 +25,10 @@ async function main() {
         console.error(`Can't read ${subsPath}: ${(e as Error).message}`);
         process.exit(1);
     }
+    if (Array.isArray(raw) && raw.length === 0) {
+        console.log(`No subscribers yet in ${subsPath}; nothing to do.`);
+        return;
+    }
     const { subs, errors } = validateSubscribers(raw);
     for (const err of errors) console.error(`Skipping: ${err}`);
     if (!subs.length) {
