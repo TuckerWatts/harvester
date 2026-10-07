@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HarvestWorks — small tools that watch the web for you</title>
-<meta name="description" content="HarvestWorks builds small, reliable monitors for public data: Shopify stores, SEC filings, Hacker News mentions. Pay only for results.">
+<meta name="description" content="HarvestWorks builds small, reliable monitors for public data: Shopify stores, SEC filings, Hacker News mentions, competitor prices.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23b4531f'/><path d='M16 7c-4 3-6 7-6 11a6 6 0 0 0 12 0c0-4-2-8-6-11z' fill='%23fff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -104,9 +104,9 @@ const APPS = [
   { apify: "hacker-news-monitor", icon: "📰", name: "Hacker News Monitor",
     desc: "New Hacker News stories and comments that mention your brand, product or competitors. Exact-phrase matching.",
     price: "<b>$2</b> / 1,000 mentions" },
-  { icon: "📉", name: "Pricewake", where: "Email alerts", soon: true,
-    desc: "A daily email when competing Shopify stores drop prices, restock or launch products. Built on Shopify Store Monitor.",
-    price: "Free during beta" },
+  { icon: "📉", name: "Pricewake", where: "Web app", url: "https://pricewake.pages.dev",
+    desc: "A daily digest of when competing Shopify stores drop prices, restock or launch products. Built on Shopify Store Monitor.",
+    price: "3-day free trial, then <b>$12</b> / month" },
 ];
 
 const grid = document.getElementById("app-grid");
