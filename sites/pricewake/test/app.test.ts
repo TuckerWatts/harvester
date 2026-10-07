@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
     adminDigests, adminStats, adminSubscribers, digestPage, digestRss, KEEP_DIGESTS, MAX_SUBSCRIBERS,
-    normalizeDomain, signup, unsubscribe, type Env, type KV,
+    normalizeDomain, signup, stripeWebhook, unsubscribe, verifyStripeSignature, type Env, type KV,
 } from '../lib/app';
 
 class MemoryKV implements KV {
@@ -15,6 +15,8 @@ class MemoryKV implements KV {
 }
 
 const SECRET = 's'.repeat(40);
+const DAY = 86_400_000;
+const WHSEC = 'whsec_test';
 let env: Env & { KV: MemoryKV };
 beforeEach(() => { env = { KV: new MemoryKV(), ADMIN_SECRET: SECRET }; });
 
@@ -25,7 +27,7 @@ const admin = (body?: unknown) => body === undefined
     : post(body, { authorization: `Bearer ${SECRET}` });
 
 async function join(over: Record<string, unknown> = {}): Promise<string> {
-    const res = await signup(post({ email: 'owner@shop.com', competitors: 'https://www.Rival.com/collections/sale\nother.co.uk', would_pay: 'yes', ...over }), env);
+    const res = await signup(post({ email: 'owner@shop.com', competitors: 'https://www.Rival.com/collections/sale\nother.co.uk', ...over }), env);
     const body = await res.json() as { ok: boolean; token: string };
     expect(body.ok).toBe(true);
     return body.token;
@@ -45,7 +47,8 @@ describe('signup', () => {
         const token = await join({ competitors: 'rival.com, https://rival.com/\nother.com' });
         expect(token).toMatch(/^[a-f0-9]{32}$/);
         const sub = JSON.parse((await env.KV.get(`sub:${token}`))!);
-        expect(sub).toMatchObject({ email: 'owner@shop.com', competitors: ['rival.com', 'other.com'], wouldPay: 'yes' });
+        expect(sub).toMatchObject({ email: 'owner@shop.com', competitors: ['rival.com', 'other.com'] });
+        expect(new Date(sub.trialEndsAt).getTime() - new Date(sub.createdAt).getTime()).toBe(3 * DAY);
     });
 
     it.each([
@@ -66,8 +69,12 @@ describe('signup', () => {
         expect(env.KV.data.size).toBe(0);
     });
 
-    it('closes when the beta is full', async () => {
-        for (let i = 0; i < MAX_SUBSCRIBERS; i++) env.KV.data.set(`sub:${i}`, '{}');
+    it('closes at capacity, counting only live subscribers', async () => {
+        const live = JSON.stringify({ createdAt: new Date().toISOString(), trialEndsAt: new Date(Date.now() + DAY).toISOString() });
+        const expired = JSON.stringify({ createdAt: '2026-01-01T00:00:00Z', trialEndsAt: '2026-01-04T00:00:00Z' });
+        for (let i = 0; i < MAX_SUBSCRIBERS - 1; i++) env.KV.data.set(`sub:${i}`, live);
+        env.KV.data.set('sub:old', expired);
+        expect((await signup(post({ email: 'o@s.com', competitors: 'rival.com' }), env)).status).toBe(200);
         expect((await signup(post({ email: 'o@s.com', competitors: 'rival.com' }), env)).status).toBe(503);
     });
 });
@@ -85,11 +92,17 @@ describe('admin API', () => {
         expect(await (await adminSubscribers(admin(), env)).json()).toEqual([{ token, competitors: ['rival.com', 'other.co.uk'] }]);
     });
 
-    it('counts sign-ups and pricing answers', async () => {
+    it('only hands out live subscribers, and counts each state', async () => {
+        const trial = await join();
+        const paid = await join();
         await join();
-        await join({ would_pay: 'maybe' });
-        await join({ would_pay: undefined });
-        expect(await (await adminStats(admin(), env)).json()).toEqual({ subscribers: 3, wouldPay: { yes: 1, maybe: 1, no: 0, unanswered: 1 } });
+        await markPaid(paid, 'sub_1');
+        const later = new Date(Date.now() + 4 * DAY);
+        const listed = await (await adminSubscribers(admin(), env, later)).json() as { token: string }[];
+        expect(listed.map((s) => s.token)).toEqual([paid]);
+        expect(listed.some((s) => s.token === trial)).toBe(false);
+        expect(await (await adminStats(admin(), env, later)).json()).toEqual({ subscribers: 3, paying: 1, onTrial: 0, trialEnded: 2, canceled: 0 });
+        expect(await (await adminStats(admin(), env)).json()).toMatchObject({ paying: 1, onTrial: 2 });
     });
 
     it('prepends digests, keeps same-day reruns, caps history, and skips unknown tokens', async () => {
@@ -107,7 +120,73 @@ describe('admin API', () => {
     });
 });
 
+async function stripeEvent(event: unknown, secret = WHSEC, t = Math.floor(Date.now() / 1000)) {
+    const payload = JSON.stringify(event);
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${t}.${payload}`)));
+    const sig = [...mac].map((x) => x.toString(16).padStart(2, '0')).join('');
+    return new Request('https://pw.test/api/stripe', { method: 'POST', headers: { 'stripe-signature': `t=${t},v1=${sig}` }, body: payload });
+}
+async function markPaid(token: string, subscription: string) {
+    env.STRIPE_WEBHOOK_SECRET = WHSEC;
+    const res = await stripeWebhook(await stripeEvent({ type: 'checkout.session.completed', data: { object: { client_reference_id: token, customer: 'cus_1', subscription } } }), env);
+    expect(res.status).toBe(200);
+}
+const subOf = async (token: string) => JSON.parse((await env.KV.get(`sub:${token}`))!);
+
+describe('Stripe webhook', () => {
+    it('rejects bad, stale, or missing signatures', async () => {
+        env.STRIPE_WEBHOOK_SECRET = WHSEC;
+        expect((await stripeWebhook(await stripeEvent({ type: 'x', data: { object: {} } }, 'whsec_other'), env)).status).toBe(400);
+        expect((await stripeWebhook(await stripeEvent({ type: 'x', data: { object: {} } }, WHSEC, 1000), env)).status).toBe(400);
+        expect((await stripeWebhook(new Request('https://pw.test', { method: 'POST', body: '{}' }), env)).status).toBe(400);
+        expect(await verifyStripeSignature('p', 'garbage', WHSEC)).toBe(false);
+        delete env.STRIPE_WEBHOOK_SECRET;
+        expect((await stripeWebhook(await stripeEvent({ type: 'x', data: { object: {} } }), env)).status).toBe(503);
+    });
+
+    it('activates on checkout, and stops on cancellation', async () => {
+        const token = await join();
+        await markPaid(token, 'sub_9');
+        expect(await subOf(token)).toMatchObject({ status: 'active', stripeCustomer: 'cus_1', stripeSubscription: 'sub_9' });
+
+        await stripeWebhook(await stripeEvent({ type: 'customer.subscription.updated', data: { object: { id: 'sub_9', status: 'past_due' } } }), env);
+        expect((await subOf(token)).status).toBe('active');
+        await stripeWebhook(await stripeEvent({ type: 'customer.subscription.deleted', data: { object: { id: 'sub_9', status: 'canceled' } } }), env);
+        expect((await subOf(token)).status).toBe('canceled');
+        expect(await (await adminSubscribers(admin(), env)).json()).toEqual([]);
+
+        await stripeWebhook(await stripeEvent({ type: 'customer.subscription.updated', data: { object: { id: 'sub_9', status: 'active' } } }), env);
+        expect((await subOf(token)).status).toBe('active');
+    });
+
+    it('ignores events for unknown subscribers', async () => {
+        env.STRIPE_WEBHOOK_SECRET = WHSEC;
+        const res = await stripeWebhook(await stripeEvent({ type: 'checkout.session.completed', data: { object: { client_reference_id: 'f'.repeat(32) } } }), env);
+        expect(await res.json()).toMatchObject({ received: true, ignored: expect.any(String) });
+    });
+});
+
 describe('subscriber pages', () => {
+    it('shows trial time left, a checkout link once the trial ends, and nothing once paid', async () => {
+        env.STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/test_abc';
+        const token = await join();
+        const page = async (at = new Date()) => (await digestPage(env, token, 'https://pw.test', at)).text();
+        expect(await page()).toContain('Free trial: 3 days left');
+        expect(await page()).toContain(`https://buy.stripe.com/test_abc?client_reference_id=${token}&amp;prefilled_email=owner%40shop.com`);
+        expect(await page(new Date(Date.now() + 2.5 * DAY))).toMatch(/Free trial: \d+ hours left/);
+        expect(await page(new Date(Date.now() + 4 * DAY))).toContain('Your free trial has ended');
+        await markPaid(token, 'sub_2');
+        const paid = await page(new Date(Date.now() + 4 * DAY));
+        expect(paid).not.toContain('Free trial');
+        expect(paid).not.toContain('buy.stripe.com');
+    });
+
+    it('says checkout opens shortly when no payment link is configured', async () => {
+        const token = await join();
+        expect(await (await digestPage(env, token, 'https://pw.test', new Date(Date.now() + 4 * DAY))).text()).toContain('Checkout opens shortly');
+    });
+
     it('shows a waiting message before the first digest, then the digests', async () => {
         const token = await join();
         expect(await (await digestPage(env, token, 'https://pw.test')).text()).toContain('Your first digest is on its way');
