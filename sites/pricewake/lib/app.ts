@@ -17,6 +17,17 @@ export interface Env {
     STRIPE_PAYMENT_LINK?: string;
     /** Signing secret of the Stripe webhook endpoint pointed at /api/stripe (whsec_...). */
     STRIPE_WEBHOOK_SECRET?: string;
+    /** Shopify app client ID (public; also the App Bridge api key). */
+    SHOPIFY_API_KEY?: string;
+    /** Shopify app client secret: signs session tokens and webhooks. */
+    SHOPIFY_API_SECRET?: string;
+    /** App handle from the Partner Dashboard, used in the managed-pricing plan page URL. */
+    SHOPIFY_APP_HANDLE?: string;
+    /** Numeric app ID (gid://shopify/App/N) for Partner API plan checks. */
+    SHOPIFY_APP_ID?: string;
+    /** Partner organization ID and Partner API token ("Manage apps") for plan checks. */
+    SHOPIFY_PARTNER_ORG_ID?: string;
+    SHOPIFY_PARTNER_TOKEN?: string;
 }
 
 export interface Subscriber {
@@ -34,6 +45,12 @@ export interface Subscriber {
     status?: 'active' | 'canceled';
     stripeCustomer?: string;
     stripeSubscription?: string;
+    /** Set for Shopify App installs (shop.myshopify.com); billing then runs through Shopify, not Stripe. */
+    shop?: string;
+    /** gid://shopify/Shop/N, needed for Partner API plan checks. */
+    shopGid?: string;
+    /** Last successful plan check against Shopify. */
+    planCheckedAt?: string;
 }
 
 export interface StoredDigest {
@@ -48,22 +65,22 @@ export const MAX_COMPETITORS = 5;
 export const MAX_SUBSCRIBERS = 200;
 export const TRIAL_DAYS = 3;
 export const PRICE_LABEL = '$12/month';
-const DAY_MS = 86_400_000;
+export const DAY_MS = 86_400_000;
 /** Digests kept per subscriber (newest first). */
 export const KEEP_DIGESTS = 30;
 
-const subKey = (t: string) => `sub:${t}`;
-const digestKey = (t: string) => `digests:${t}`;
+export const subKey = (t: string) => `sub:${t}`;
+export const digestKey = (t: string) => `digests:${t}`;
 const stripeSubKey = (id: string) => `stripe-sub:${id}`;
 const TOKEN_RE = /^[a-f0-9]{32}$/;
 
-const json = (body: unknown, status = 200) =>
+export const json = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
-const html = (body: string, status = 200) =>
+export const html = (body: string, status = 200) =>
     new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex' } });
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function newToken(): string {
+export function newToken(): string {
     const b = new Uint8Array(16);
     crypto.getRandomValues(b);
     return [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -84,13 +101,13 @@ export function normalizeDomain(input: string): string | null {
 
 const str = (v: unknown, max: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
 
-async function readSub(env: Env, token: string): Promise<Subscriber | null> {
+export async function readSub(env: Env, token: string): Promise<Subscriber | null> {
     if (!TOKEN_RE.test(token)) return null;
     const raw = await env.KV.get(subKey(token));
     return raw ? (JSON.parse(raw) as Subscriber) : null;
 }
 
-async function readDigests(env: Env, token: string): Promise<StoredDigest[]> {
+export async function readDigests(env: Env, token: string): Promise<StoredDigest[]> {
     const raw = await env.KV.get(digestKey(token));
     return raw ? (JSON.parse(raw) as StoredDigest[]) : [];
 }
@@ -102,6 +119,8 @@ export function trialEnd(sub: Subscriber): Date {
 /** Paying, or still inside the free trial. Only these get new digests. */
 export function isLive(sub: Subscriber, now: Date): boolean {
     if (sub.status === 'active') return true;
+    // Shopify installs get their trial from Shopify's billing, so they're live only once a plan is active.
+    if (sub.shop) return false;
     if (sub.status === 'canceled') return false;
     return now < trialEnd(sub);
 }
@@ -114,7 +133,7 @@ function checkoutUrl(env: Env, sub: Subscriber): string | null {
     return u.toString();
 }
 
-async function readAllSubs(env: Env): Promise<Subscriber[]> {
+export async function readAllSubs(env: Env): Promise<Subscriber[]> {
     const subs: Subscriber[] = [];
     for (const name of await listSubKeys(env)) {
         const raw = await env.KV.get(name);
@@ -184,7 +203,7 @@ export async function unsubscribe(request: Request, env: Env): Promise<Response>
 
 // ---------- admin API (used by the digest Actor) ----------
 
-function authorized(request: Request, env: Env): boolean {
+export function authorized(request: Request, env: Env): boolean {
     const want = env.ADMIN_SECRET;
     const got = request.headers.get('authorization') ?? '';
     if (!want || want.length < 32) return false;
@@ -198,7 +217,8 @@ function authorized(request: Request, env: Env): boolean {
 /** Subscribers due a digest today (paying or on trial), without emails. */
 export async function adminSubscribers(request: Request, env: Env, now = new Date()): Promise<Response> {
     if (!authorized(request, env)) return json({ error: 'unauthorized' }, 401);
-    const subs = (await readAllSubs(env)).filter((s) => isLive(s, now));
+    // Shopify installs can be live before they've added a competitor; there's nothing to check yet.
+    const subs = (await readAllSubs(env)).filter((s) => isLive(s, now) && s.competitors.length);
     return json(subs.map(({ token, competitors }) => ({ token, competitors })));
 }
 
@@ -259,7 +279,7 @@ export async function verifyStripeSignature(payload: string, header: string, sec
     });
 }
 
-async function writeSub(env: Env, sub: Subscriber): Promise<void> {
+export async function writeSub(env: Env, sub: Subscriber): Promise<void> {
     await env.KV.put(subKey(sub.token), JSON.stringify(sub));
 }
 
@@ -299,7 +319,7 @@ export async function stripeWebhook(request: Request, env: Env, now = new Date()
 
 // ---------- subscriber pages ----------
 
-const PAGE_CSS = `:root{--bg:#fbfaf7;--card:#fff;--ink:#16181d;--muted:#5d6370;--line:#e6e3dc;--accent:#0f7a55;--accent-ink:#fff}
+export const PAGE_CSS = `:root{--bg:#fbfaf7;--card:#fff;--ink:#16181d;--muted:#5d6370;--line:#e6e3dc;--accent:#0f7a55;--accent-ink:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--ink:#eceae5;--muted:#a3a8b2;--line:#2c3037;--accent:#3fbf8c;--accent-ink:#08130e}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}a{color:var(--accent)}
