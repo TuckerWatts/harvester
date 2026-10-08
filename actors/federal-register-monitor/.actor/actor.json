@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "federal-register-monitor",
+  "title": "Federal Register Monitor \u2014 New US Rules, Notices & Orders",
+  "description": "New US federal rules, proposed rules, notices and executive orders from the official Federal Register API, filtered by keyword, agency and type, with comment deadlines, effective dates, dockets and RINs. Schedule it to get only documents published since the last run.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 128
+}

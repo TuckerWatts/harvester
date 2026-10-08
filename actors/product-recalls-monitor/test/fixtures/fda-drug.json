@@ -1,0 +1,154 @@
+{
+ "meta": {
+  "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+  "terms": "https://open.fda.gov/terms/",
+  "license": "https://open.fda.gov/license/",
+  "last_updated": "2026-09-30",
+  "results": {
+   "skip": 0,
+   "limit": 2,
+   "total": 85
+  }
+ },
+ "results": [
+  {
+   "status": "Ongoing",
+   "city": "Dupo",
+   "state": "IL",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {
+    "application_number": [
+     "M018"
+    ],
+    "brand_name": [
+     "GENTLE EYES LUBRICANT EYE DROPS"
+    ],
+    "generic_name": [
+     "CARBOXYMETHYLCELLULOSE SODIUM"
+    ],
+    "manufacturer_name": [
+     "TRP Company"
+    ],
+    "product_ndc": [
+     "17312-430"
+    ],
+    "product_type": [
+     "HUMAN OTC DRUG"
+    ],
+    "route": [
+     "OPHTHALMIC"
+    ],
+    "substance_name": [
+     "CARBOXYMETHYLCELLULOSE SODIUM"
+    ],
+    "rxcui": [
+     "1188426"
+    ],
+    "spl_id": [
+     "4604bf2b-615f-a5be-e063-6394a90a52a9"
+    ],
+    "spl_set_id": [
+     "13f99af6-b7d8-a092-e063-6394a90a5daa"
+    ],
+    "package_ndc": [
+     "17312-430-15"
+    ],
+    "is_original_packager": [
+     true
+    ],
+    "unii": [
+     "K679OBS311"
+    ]
+   },
+   "product_type": "Drugs",
+   "event_id": "99712",
+   "recalling_firm": "Sterling Pharmaceutical Services LLC",
+   "address_1": "109 S 2nd St",
+   "address_2": "",
+   "postal_code": "62239-1351",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "distribution_pattern": "USA Nationwide",
+   "recall_number": "D-0860-2026",
+   "product_description": "TRP The Relief Products* Gentle Eyes Lubricant Eye Drops, Carboxymethylcellulose sodium 0.5%, Sterile Eye Drops, 0.5 FL OZ (15 mL) bottles, Manufactured exclusively for TRP Company, Inc. 1575 Delucci Ln, Reno, NV 89502, NDC 17312-430-15.",
+   "product_quantity": "14538 bottles",
+   "reason_for_recall": "Lack of Assurance of Sterility",
+   "recall_initiation_date": "20260820",
+   "center_classification_date": "20260921",
+   "report_date": "20260930",
+   "code_info": "Lot # 3279, Exp 6/30/2027; Lot # 3292, Exp 5/31/2027.",
+   "more_code_info": ""
+  },
+  {
+   "status": "Ongoing",
+   "city": "Dupo",
+   "state": "IL",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {
+    "application_number": [
+     "M018"
+    ],
+    "brand_name": [
+     "CARBOXYMETHYLCELLULOSE SODIUM"
+    ],
+    "generic_name": [
+     "CARBOXYMETHYLCELLULOSE SODIUM"
+    ],
+    "manufacturer_name": [
+     "AvPAK"
+    ],
+    "product_ndc": [
+     "50268-068"
+    ],
+    "product_type": [
+     "HUMAN OTC DRUG"
+    ],
+    "route": [
+     "OPHTHALMIC"
+    ],
+    "substance_name": [
+     "CARBOXYMETHYLCELLULOSE SODIUM, UNSPECIFIED FORM"
+    ],
+    "rxcui": [
+     "1188426"
+    ],
+    "spl_id": [
+     "435361c6-ed83-3e7b-e063-6394a90ac92f"
+    ],
+    "spl_set_id": [
+     "b479d2ae-4b59-916a-e053-2995a90af8ec"
+    ],
+    "package_ndc": [
+     "50268-068-15",
+     "50268-068-02"
+    ],
+    "is_original_packager": [
+     true
+    ],
+    "unii": [
+     "K679OBS311"
+    ]
+   },
+   "product_type": "Drugs",
+   "event_id": "99712",
+   "recalling_firm": "Sterling Pharmaceutical Services LLC",
+   "address_1": "109 S 2nd St",
+   "address_2": "",
+   "postal_code": "62239-1351",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "distribution_pattern": "USA Nationwide",
+   "recall_number": "D-0863-2026",
+   "product_description": "AvKare Carboxymethylcellulose Sodium Ophthalmic Solution 0.5%, Lubricant Eye Drops, Sterile, 0.5 FL OZ (15 mL) EACH, 1.0 FL OZ (30 mL) TOTAL, 2 count Twin Pack, Distributed by: AVKARE, Pulaski, TN, 38478, NDC 50268-068-02 (carton)",
+   "product_quantity": "107,377 packs",
+   "reason_for_recall": "Lack of Assurance of Sterility",
+   "recall_initiation_date": "20260820",
+   "center_classification_date": "20260921",
+   "report_date": "20260930",
+   "code_info": "Lot# 3161, Exp 8/2026, Lot# 3245, Expiry: 3/2027; Lot# 3260, Expiry: 5/2027; Lot# 3298, Lot# 3299, and Lot# 3300, Expiry: 6/2027; Lot# 3301, Lot# 3302, Lot# 3305 and Lot# 3306, Expiry: 7/2027",
+   "more_code_info": ""
+  }
+ ]
+}

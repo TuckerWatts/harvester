@@ -1,0 +1,29 @@
+{
+  "title": "Domain Health Check input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Domains to check, e.g. \"example.com\". URLs and subdomains are accepted and reduced to the registrable domain (\"https://www.shop.example.co.uk/page\" -> \"example.co.uk\"); duplicates are checked once. Up to 1,000 per run. Inputs that can't be checked come back as free error rows instead of failing the run.",
+      "prefill": [
+        "example.com",
+        "apify.com",
+        "bbc.co.uk"
+      ],
+      "minItems": 1,
+      "maxItems": 1000
+    },
+    "checkRegistration": {
+      "title": "Look up registration (RDAP)",
+      "type": "boolean",
+      "default": true,
+      "description": "Look up the domain's registrar, creation and expiry dates via the registry's public RDAP service (at most one request per second per registry). Turn off for DNS, email and SSL checks only, which is faster for big lists. Some ccTLDs (e.g. .de, .io, .ch) offer no RDAP; their registration fields are null with lookup \"unsupported_tld\"."
+    }
+  },
+  "required": [
+    "domains"
+  ]
+}

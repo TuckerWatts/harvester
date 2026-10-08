@@ -1,0 +1,21 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "type": { "type": "string", "enum": ["document", "error"], "description": "Row kind. \"error\" rows (not charged) explain why a keyword or agency has no data." }
+    }
+  },
+  "views": {
+    "documents": {
+      "title": "Documents",
+      "transformation": { "fields": ["publicationDate", "documentType", "title", "agencies", "action", "significant", "commentsCloseOn", "effectiveOn", "documentNumber", "matchedKeywords", "htmlUrl"] },
+      "display": { "component": "table", "properties": { "htmlUrl": { "format": "link" }, "significant": { "format": "boolean" } } }
+    },
+    "errors": {
+      "title": "Errors",
+      "transformation": { "fields": ["target", "reason", "message"] },
+      "display": { "component": "table" }
+    }
+  }
+}

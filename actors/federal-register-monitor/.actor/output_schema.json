@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Federal Register Monitor output",
+  "description": "Document rows and free error rows in the default dataset, plus a run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "All rows. Each row's \"type\" is \"document\" or \"error\".",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "documentsTable": {
+      "type": "string",
+      "title": "Documents (table view)",
+      "description": "Key document fields.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=documents"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Per-keyword status and counts, the date window, the resolved agency slugs, and whether a limit stopped the run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

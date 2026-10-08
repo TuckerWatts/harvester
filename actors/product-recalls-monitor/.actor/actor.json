@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "product-recalls-monitor",
+  "title": "Product Recalls Monitor — New US CPSC & FDA Recalls",
+  "description": "New US product recalls from the official CPSC and FDA (food, drug, medical device) APIs, filtered by your brands, products or hazards. Schedule it daily to get only recalls announced since the last run.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 128
+}

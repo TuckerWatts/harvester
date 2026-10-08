@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "domain-health-check",
+  "title": "Domain Health Check — DNS, Email Security, SSL & Domain Age",
+  "description": "Bulk-check domains for DNS, SPF, DMARC, DKIM, SSL certificate expiry and domain age/expiry (RDAP). One row per domain with a 0-100 score and plain-language issues.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 128
+}

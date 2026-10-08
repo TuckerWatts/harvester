@@ -1,0 +1,253 @@
+[
+ {
+  "RecallID": 11013,
+  "RecallNumber": "27003",
+  "RecallDate": "2026-10-01T00:00:00",
+  "Description": "This recall involves squishy dumpling and crazy squib ball toys. The squishy dumplings, model 3655, come in multiple translucent colors, containing glitter and water beads. The toys have a cartoon face and are packaged in a tan plastic container shaped like a bamboo steamer. “SQUISHY DUMPLING” is printed on the front of the removable package labeling. There are no markings on the product, other than the cartoon face. The crazy squib balls, model 3984, come in multiple translucent colors, containing glitter and water beads. The toys come individually wrapped in a white netting. “CRAZY SQUIB BALL” and “Squeeze it! Throw it!” are printed on the front of the package labeling. ",
+  "URL": "https://www.cpsc.gov/Recalls/2027/ABC-Trading-Recalls-Squishy-Toys-Due-to-Risk-of-Serious-Injury-or-Death-from-Water-Bead-Ingestion-Violate-Mandatory-Standard-for-Toys",
+  "Title": "ABC Trading Recalls Squishy Toys Due to Risk of Serious Injury or Death from Water Bead Ingestion; Violate Mandatory Standard for Toys",
+  "ConsumerContact": "Email ABC Trading at recalls@example.com ",
+  "LastPublishDate": "2026-10-01T00:00:00",
+  "Products": [
+   {
+    "Name": "Squishy Dumpling Toys, Crazy Squib Ball Toys",
+    "Description": "",
+    "Model": "",
+    "Type": "Squeeze or Squeaker Toys",
+    "CategoryID": "831",
+    "NumberOfUnits": "About 37,000"
+   }
+  ],
+  "Inconjunctions": [],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/abc1.png?VersionId=uOqZPM.xOVivHrg3YY7Pud0EIotDM2n_",
+    "Caption": "Squishy Dumpling Packaging"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/abc2.png?VersionId=5J4DDzX4k9m5Pb9pgdqIOs89mNnd4d3A",
+    "Caption": "Recalled Squishy Dumpling and tan container"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/abc3.png?VersionId=eCL.yejk3OKiZ5WpKkuZUb_z3RG.hmyK",
+    "Caption": "Recalled Crazy Squib Ball Packaging"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/abc4.png?VersionId=Fm5At7CsTviG8zXV6JB51UOeMtML3WpT",
+    "Caption": "Recalled Crazy Squib Ball"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/abc5.png?VersionId=I_9g655jUwe6iOaH.71FcLpsvt3m.vCN",
+    "Caption": "Recalled Crazy Squib Ball"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "None reported"
+   }
+  ],
+  "Manufacturers": [],
+  "Retailers": [
+   {
+    "Name": "Sold At:\nABC Trading stores in Los Angeles, California and other stores nationwide from April 2026 through June 2026 for between 41 cents and $1.25.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [
+   {
+    "Name": "ABC Trading Inc., of Vernon, California",
+    "CompanyID": ""
+   }
+  ],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "China"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The squishy toys violate the mandatory safety standard for toys because the water beads inside the toys expand larger than permitted, posing a deadly ingestion hazard. If a water bead is ingested, it can pose ingestion, choking, and intestinal obstruction hazards inside a child’s body, resulting in severe discomfort, vomiting, dehydration and a risk of death to a child.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should stop using the squishy toys immediately and contact ABC Trading for a full refund. Consumers will be asked to write “RECALLED” in permanent marker on the squishy toys, throw the toy away and email a photo of the disposed toy to recalls@example.com."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   }
+  ]
+ },
+ {
+  "RecallID": 11008,
+  "RecallNumber": "27014",
+  "RecallDate": "2026-10-01T00:00:00",
+  "Description": "This recall involves Agrish-branded adult portable bed rails, models AG-12011, 12014 and 12016, for use on adult beds. The model numbers are printed in the owner’s manual and labeled on the bed rail’s metal post. The recalled bed rails have white tubing with rounded gray foam rubber handle grips. Each model has multiple batch numbers and manufacture dates listed on the unit and the instruction manual. \n",
+  "URL": "https://cpsc.gov/Recalls/2027/Agrish-Reannounces-and-Expands-Recall-of-Adult-Portable-Bed-Rails-Due-to-Risk-of-Serious-Injury-or-Death-from-Entrapment-and-Asphyxiation-Violate-Mandatory-Standard-for-Adult-Portable-Bed-Rails-Additional-Units-Added",
+  "Title": "Agrish Reannounces and Expands Recall of Adult Portable Bed Rails Due to Risk of Serious Injury or Death from Entrapment and Asphyxiation; Violate Mandatory Standard for Adult Portable Bed Rails; Additional Units Added",
+  "ConsumerContact": "Agrish Direct at email at support@example.com, or online at http://www.agrish.online/recall or www.agrish.online and click “More” then “Recall” at the top of the page for more information.",
+  "LastPublishDate": "2026-10-01T00:00:00",
+  "Products": [
+   {
+    "Name": "Agrish Adult Portable Bed Rails, models 12014, AG-12011 and 12016",
+    "Description": "",
+    "Model": "",
+    "Type": "Adult Bed Rails",
+    "CategoryID": "1791",
+    "NumberOfUnits": "About 35,083 units (About 5,000 of these bed rails were previously recalled in January 2026)"
+   }
+  ],
+  "Inconjunctions": [],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/Agrish1.jpg?VersionId=ZriNHiuMYDuMIDqI1iMQm8AgTDrlQGGb",
+    "Caption": "Recalled Agrish Adult Portable Bed Rail Model Number 12014"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/Agrish2.jpg?VersionId=1yIxn0zEd0lbuHxvX3Wr4P2Rvu7VizFX",
+    "Caption": "Recalled Agrish Adult Portable Bed Rail Model Number AG-12011"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/Agrish3.gif?VersionId=eJ9BRx3NvaDZRpcpXk5oyuA__ifEbdmy",
+    "Caption": "Recalled Agrish Adult Portable Bed Rail Model Number 12016"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "The firm has received one report of a consumer fall involving an Agrish adult bed rail with model number AG-12011."
+   }
+  ],
+  "Manufacturers": [
+   {
+    "Name": "Zhongshan Lebo Medical Co., Ltd., of China",
+    "CompanyID": ""
+   }
+  ],
+  "Retailers": [
+   {
+    "Name": "Sold Online At:\nAmazon.com from April 2025 through May 2026 for between $50 and $80.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [
+   {
+    "Name": "Shenzhen Yunshangqinyang E-commerce Ltd., dba Agrish Direct, of China",
+    "CompanyID": ""
+   }
+  ],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "China"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The recalled bed rails violate the mandatory standard for adult portable bed rails because when the bed rails are attached to a bed, users can become entrapped within the bed rail or between the bed rail and the side of the mattress, posing a serious entrapment hazard and risk of death by asphyxiation. The bed rails do not meet structural stability or retention strap requirements, posing a fall hazard. Additionally, the bed rails’ push pins and push pin holes are incorrectly sized, posing a laceration hazard.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should immediately stop using the recalled adult portable bed rails and contact Agrish Direct for a full refund. Consumers will be asked to go to http://www.agrish.online/recall to register for the recall and receive instructions on how to dispose of the recalled bed rail."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   }
+  ]
+ },
+ {
+  "RecallID": 11007,
+  "RecallNumber": "27011",
+  "RecallDate": "2026-10-01T00:00:00",
+  "Description": "This recall involves Kobayashi’s HotHands-branded rechargeable hand warmers. The white with orange hand warmers were sold in packs of two warmers that can be magnetically joined together and include a charging cable. The hand warmers have a USB-C port to charge the built-in lithium-ion batteries in each unit. The adjustable-heat hand warmers have LED indicator lights on the hard plastic shell and come with a silicone lanyard.  Model number “H163650” and the batch number are on the hand warmer’s underside, and the white HotHands logo is on the top and on the product packaging.  \n\nOnly electric rechargeable hand warmers with the white HotHands logo are included in this recall. ",
+  "URL": "https://www.cpsc.gov/Recalls/2027/Kobayashi-Recalls-Rechargeable-Hand-Warmers-Due-to-Risk-of-Serious-Injury-from-Fire-and-Burn-Hazards",
+  "Title": "Kobayashi Recalls Rechargeable Hand Warmers Due to Risk of Serious Injury from Fire and Burn Hazards",
+  "ConsumerContact": "Kobayashi at 555-010-0199 from 8 a.m. to 5 p.m. ET Monday through Friday, by email at recall@example.com, or online at https://hothands.com/recall-notice-rechargeable or https://hothands.com and click on “PRODUCT RECALLS” at the top of the page for more information.",
+  "LastPublishDate": "2026-10-01T00:00:00",
+  "Products": [
+   {
+    "Name": "HotHands® Rechargeable Hand Warmers",
+    "Description": "",
+    "Model": "",
+    "Type": "Electric Blankets/Warmers",
+    "CategoryID": "1923",
+    "NumberOfUnits": "About 77,000 (In addition, about 72 were sold in Canada)"
+   }
+  ],
+  "Inconjunctions": [
+   {
+    "URL": "https://recalls-rappels.canada.ca/en/alert-recall/hothands-rechargeable-hand-warmers-recalled-due-burn-hazard"
+   }
+  ],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/Kobayashi1.png?VersionId=_V0Du4KXdJRiOcWyLLT5tHGKe0yOaU1b",
+    "Caption": "Recalled HotHands rechargeable hand warmer"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/Kobayashi2.png?VersionId=hEiuLMSy3dMGJJ8jO88x1iF1WRrJ07QT",
+    "Caption": "Recalled HotHands rechargeable hand warmer – in package"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/Kobayashi3.png?VersionId=BvqDm8UOKLgwvf3KtGcK6xW48s9gleSm",
+    "Caption": "Model number “H163650” and the batch number are printed on the underside of the recalled HotHands rechargeable hand warmers."
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "None"
+   }
+  ],
+  "Manufacturers": [],
+  "Retailers": [
+   {
+    "Name": "Sold At:\nBass Pro Shops, Meijer, Target and The Home Depot and other stores nationwide and online, including Amazon.com from July 2025 through August 2026 for between $30 and $40.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [],
+  "Distributors": [
+   {
+    "Name": "Kobayashi Consumer Products, LLC, of Dalton, Georgia",
+    "CompanyID": ""
+   }
+  ],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "China"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The lithium-ion battery and electrical components in the recalled hand warmers can overheat and ignite, posing a risk of serious injury from fire and burn hazards.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should stop using the recalled hand warmers immediately and contact Kobayashi for a full refund. Consumers will be asked to go to https://hothands.com/recall-notice-rechargeable and follow the instructions to obtain a claim number.  Consumers will also be asked to destroy the product by writing in permanent marker “Recalled” and the claim number on the product, and to submit a photo showing the marked hand warmer, the product’s model number, and the four-digit batch number. Consumers should then dispose of the recalled product with the lithium-ion battery, in accordance with applicable local and state hazardous waste regulations. \n\nNote: Do not throw this recalled lithium-ion battery or device in the trash, the general recycling stream (e.g., street-level or curbside recycling bins), or used battery recycling boxes found at various retail and home improvement stores. Recalled lithium-ion batteries must be disposed of differently than other batteries, because they present a greater risk of fire. Your municipal household hazardous waste (HHW) collection center may accept this recalled lithium-ion battery or device for disposal. Before taking your battery or device to a HHW collection center, contact that office ahead of time and ask whether it accepts recalled lithium-ion batteries. If it does not, contact your municipality for further guidance."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   }
+  ]
+ }
+]

@@ -1,11 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "harvestworks",
+  // Cloudflare Pages project: https://harvestlabs.pages.dev
+  // Deploy from this directory: npx wrangler pages deploy --branch main
+  "name": "harvestlabs",
   "compatibility_date": "2026-10-06",
-  "observability": {
-    "enabled": true
-  },
-  "assets": {
-    "directory": "./public"
-  }
+  "pages_build_output_dir": "./public"
 }

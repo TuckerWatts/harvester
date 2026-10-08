@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "tech-stack-detector",
+  "title": "Website Tech Stack Detector — Platforms, Analytics, Payments",
+  "description": "Detect the technology stack of any website from its public homepage: e-commerce platform, CMS, analytics, tag managers, ad pixels, payments, chat, CDN, hosting, consent, A/B testing and 300+ more. One clean JSON row per site, no browser.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 128
+}

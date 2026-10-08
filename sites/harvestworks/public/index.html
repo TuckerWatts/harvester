@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HarvestWorks — small tools that watch the web for you</title>
-<meta name="description" content="HarvestWorks builds small, reliable monitors for public data: Shopify stores, SEC filings, Hacker News mentions, CVEs, competitor prices.">
+<meta name="description" content="HarvestWorks builds small, reliable tools for public data: website change alerts, tech stack and domain checks, recalls, federal rules, SEC filings, CVEs and competitor prices.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23b4531f'/><path d='M16 7c-4 3-6 7-6 11a6 6 0 0 0 12 0c0-4-2-8-6-11z' fill='%23fff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -107,6 +107,21 @@ const APPS = [
   { apify: "cve-monitor", icon: "🛡️", name: "CVE Monitor",
     desc: "New vulnerabilities from the official NIST NVD for the vendors and products you run, with CVSS scores, CWEs and CISA KEV status.",
     price: "<b>$3</b> / 1,000 CVEs" },
+  { apify: "website-change-monitor", soon: true, icon: "👀", name: "Website Change Monitor",
+    desc: "Watch competitor pricing pages, terms, changelogs or careers pages and get only real changes, with the added and removed lines.",
+    price: "<b>$0.01</b> / change · <b>$0.005</b> / run" },
+  { apify: "tech-stack-detector", soon: true, icon: "🧩", name: "Tech Stack Detector",
+    desc: "The platform, analytics, payments, chat, CDN and 300+ other technologies behind any website, from one polite homepage visit.",
+    price: "<b>$2</b> / 1,000 sites" },
+  { apify: "domain-health-check", soon: true, icon: "🩺", name: "Domain Health Check",
+    desc: "DNS, email security (SPF, DMARC, DKIM), SSL expiry and domain age for any list of domains, with a 0–100 score and plain-English issues.",
+    price: "<b>$3</b> / 1,000 domains" },
+  { apify: "product-recalls-monitor", soon: true, icon: "⚠️", name: "Product Recalls Monitor",
+    desc: "New US product, food, drug and medical device recalls from the CPSC and FDA, filtered to the brands and products you sell.",
+    price: "<b>$3</b> / 1,000 recalls" },
+  { apify: "federal-register-monitor", soon: true, icon: "🏛️", name: "Federal Register Monitor",
+    desc: "New US federal rules, proposed rules, notices and presidential documents for the agencies and topics you track.",
+    price: "<b>$2</b> / 1,000 documents" },
   { icon: "📉", name: "Pricewake", where: "Web app", url: "https://pricewake.pages.dev",
     desc: "A daily digest of when competing Shopify stores drop prices, restock or launch products. Built on Shopify Store Monitor.",
     price: "3-day free trial, then <b>$12</b> / month" },
@@ -115,7 +130,8 @@ const APPS = [
 const grid = document.getElementById("app-grid");
 const fmt = n => n.toLocaleString("en-US");
 APPS.forEach(a => {
-  const url = a.apify ? `https://apify.com/harvestworks/${a.apify}` : a.url;
+  // Unpublished Actors have no public page yet, so "soon" cards get no link.
+  const url = a.soon ? null : a.apify ? `https://apify.com/harvestworks/${a.apify}` : a.url;
   const el = document.createElement("article");
   el.className = "app";
   el.innerHTML = `
@@ -132,7 +148,7 @@ APPS.forEach(a => {
 });
 
 let runs = 0;
-Promise.all(APPS.filter(a => a.apify).map(a =>
+Promise.all(APPS.filter(a => a.apify && !a.soon).map(a =>
   fetch(`https://api.apify.com/v2/acts/harvestworks~${a.apify}`)
     .then(r => r.ok ? r.json() : Promise.reject())
     .then(({ data }) => {

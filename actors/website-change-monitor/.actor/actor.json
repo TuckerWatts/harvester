@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "website-change-monitor",
+  "title": "Website Change Monitor — Get Alerts When a Page Changes",
+  "description": "Watch public web pages (competitor pricing, terms and privacy pages, changelogs, docs, careers) and get only real text changes as line-by-line diffs. Plain HTTP, no browser; ignore noise with regex or CSS selectors. Schedule it and pay only per change.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 128
+}

@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Website Tech Stack Detector output",
+  "description": "One row per website (type \"site\") and free error rows in the default dataset, plus a run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "All rows. Each row's \"type\" is \"site\" or \"error\".",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "resultsTable": {
+      "type": "string",
+      "title": "Sites (table view)",
+      "description": "Platform, technology count and technologies by category for each site.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=sites"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Per-input status, result counts, and whether the max charge limit stopped the run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

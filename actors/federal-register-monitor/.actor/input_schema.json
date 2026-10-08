@@ -1,0 +1,62 @@
+{
+  "title": "Federal Register Monitor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Keywords (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Full-text search terms, e.g. \"PFAS\", \"artificial intelligence\", \"tariff\". Each keyword runs as its own search and results are merged; every row lists the keywords it matched. Within one keyword, the Federal Register search syntax applies: words are ANDed, \"quoted phrase\" for an exact phrase, a | b for OR, -word to exclude. Leave empty to get every document matching the other filters. Up to 20.",
+      "maxItems": 20
+    },
+    "agencies": {
+      "title": "Agencies (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Only documents from these agencies (any of them). Use the agency slug from its federalregister.gov/agencies page URL, e.g. \"environmental-protection-agency\", \"securities-and-exchange-commission\", \"food-and-drug-administration\". Full names and common short names (\"EPA\", \"SEC\", \"FDA\") also work. Unknown agencies come back as free error rows with suggestions. Up to 50.",
+      "prefill": ["environmental-protection-agency"],
+      "maxItems": 50
+    },
+    "documentTypes": {
+      "title": "Document types",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["RULE", "PRORULE", "NOTICE", "PRESDOCU"],
+        "enumTitles": ["Final rules", "Proposed rules", "Notices", "Presidential documents (executive orders, proclamations, memoranda)"]
+      },
+      "description": "Which kinds of documents to return. Empty means all four."
+    },
+    "significantOnly": {
+      "title": "Significant rules only",
+      "type": "boolean",
+      "default": false,
+      "description": "Only rules and proposed rules deemed significant under Executive Order 12866 (reviewed by OIRA). Notices and presidential documents are never flagged, so this effectively limits results to rules."
+    },
+    "lookbackDays": {
+      "title": "Look back (days)",
+      "type": "integer",
+      "default": 7,
+      "minimum": 1,
+      "maximum": 365,
+      "description": "Only documents published in the last N days (by Federal Register publication date, inclusive). 1-365. Keep at least 3-4 days for daily schedules so weekends and federal holidays (no issue published) never leave gaps.",
+      "prefill": 7
+    },
+    "onlyNew": {
+      "title": "Only new documents",
+      "type": "boolean",
+      "default": true,
+      "description": "Skip documents a previous run with the same keywords, agencies, types and significance setting already returned. On by default for API calls and schedules; unchecked in this form so a first try shows results. Turn it on when you schedule the Actor (daily or weekly) to get only new documents each time.",
+      "prefill": false
+    },
+    "maxItems": {
+      "title": "Max documents per run",
+      "type": "integer",
+      "default": 1000,
+      "minimum": 1,
+      "description": "Stop after this many documents (newest first). With \"Only new documents\" on, the rest are returned on the next run while still inside the look-back window."
+    }
+  }
+}

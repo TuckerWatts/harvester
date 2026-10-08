@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Product Recalls Monitor output",
+  "description": "Recall rows and free error rows in the default dataset, plus a per-source run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "All rows. Each row's \"type\" is \"recall\" or \"error\".",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "recallsTable": {
+      "type": "string",
+      "title": "Recalls (table view)",
+      "description": "Key recall fields.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=recalls"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Per-source status and counts, the date window, and whether a limit stopped the run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

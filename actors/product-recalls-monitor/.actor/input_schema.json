@@ -1,0 +1,59 @@
+{
+  "title": "Product Recalls Monitor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Sources",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["cpsc", "fda-food", "fda-drug", "fda-device"],
+        "enumTitles": ["CPSC consumer products", "FDA food", "FDA drugs", "FDA medical devices"]
+      },
+      "uniqueItems": true,
+      "default": ["cpsc", "fda-food", "fda-drug", "fda-device"],
+      "prefill": ["cpsc", "fda-food", "fda-drug", "fda-device"],
+      "description": "Which US recall feeds to check. cpsc = U.S. Consumer Product Safety Commission recalls (toys, electronics, furniture, appliances, baby products...). fda-food, fda-drug, fda-device = FDA enforcement reports. Default: all four."
+    },
+    "keywords": {
+      "title": "Keywords (optional)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Brands, companies, products or hazards to watch, e.g. \"Kobayashi\", \"hand warmer\", \"lithium-ion\", \"Listeria\", \"water beads\". Case-insensitive; a recall is returned when ANY keyword appears in its title, product description, firm, brand, product type, lot/model info or hazard. Leave empty to get every recall.",
+      "maxItems": 100
+    },
+    "lookbackDays": {
+      "title": "Look back (days)",
+      "type": "integer",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 365,
+      "prefill": 30,
+      "description": "Only recalls announced (CPSC recall date) or reported (FDA enforcement report date) in the last N days. 1-365. FDA publishes enforcement reports weekly, so use at least 7 days."
+    },
+    "onlyNew": {
+      "title": "Only new recalls",
+      "type": "boolean",
+      "default": true,
+      "prefill": false,
+      "description": "Skip recalls a previous run with the same sources and keywords already returned. On by default for API calls and schedules; unchecked in this form so a first try shows results. Turn it on when you schedule the Actor (e.g. daily) to get only new recalls each time."
+    },
+    "maxItems": {
+      "title": "Max recalls per run",
+      "type": "integer",
+      "default": 1000,
+      "minimum": 1,
+      "prefill": 100,
+      "description": "Stop after this many recalls (newest first). With \"Only new recalls\" on, the rest are returned on the next run."
+    },
+    "openFdaApiKey": {
+      "title": "openFDA API key (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "isSecret": true,
+      "description": "Your own free openFDA API key (get one at open.fda.gov/apis/authentication). Not needed for normal use: a run makes only a few FDA requests. Without a key, openFDA allows 1,000 requests per day per IP address, shared with other users of the same IP; with a key, 120,000 per day."
+    }
+  }
+}

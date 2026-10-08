@@ -1,0 +1,235 @@
+{
+ "count": 4,
+ "results": [
+  {
+   "document_number": "2026-20503",
+   "title": "Determination That Oxandrin (Oxandrolone) Tablets, 2.5 Milligrams and 10 Milligrams, Were Withdrawn From Sale for Reasons of Safety or Effectiveness; Correction",
+   "type": "Notice",
+   "subtype": null,
+   "abstract": "The Food and Drug Administration (FDA) is correcting a notice that appeared in the Federal Register of September 13, 2023 (88 FR 62799). The notice announced the determination that Oxandrin (oxandrolone) tablets, 2.5 milligrams (mg) and 10 mg, were withdrawn from sale for reasons of safety or effectiveness. The notice did not include the determination that the abbreviated new drug applications (ANDAs) referencing Oxandrin (oxandrolone) tablets, 2.5 mg and 10 mg, were also determined to be withdrawn from sale for reasons of safety or effectiveness and that these ANDAs would be removed from ...",
+   "action": "Notice; correction.",
+   "dates": null,
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+     "name": "Health and Human Services Department",
+     "id": 221,
+     "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+     "parent_id": null,
+     "slug": "health-and-human-services-department"
+    },
+    {
+     "raw_name": "Food and Drug Administration",
+     "name": "Food and Drug Administration",
+     "id": 199,
+     "url": "https://www.federalregister.gov/agencies/food-and-drug-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/199",
+     "parent_id": 221,
+     "slug": "food-and-drug-administration"
+    }
+   ],
+   "publication_date": "2026-10-07",
+   "effective_on": null,
+   "comments_close_on": null,
+   "docket_ids": [
+    "Docket No. FDA-2022-P-0558"
+   ],
+   "regulation_id_numbers": [],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/10/07/2026-20503/determination-that-oxandrin-oxandrolone-tablets-25-milligrams-and-10-milligrams-were-withdrawn-from",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-07/pdf/2026-20503.pdf",
+   "cfr_references": [],
+   "citation": "91 FR 64154",
+   "topics": [],
+   "executive_order_number": null,
+   "presidential_document_number": null,
+   "signing_date": null,
+   "comment_url": null
+  },
+  {
+   "document_number": "2026-20468",
+   "title": "Initial Air Quality Designations for the 2024 Revised Primary Annual Fine Particle (PM2.5) National Ambient Air Quality Standards (NAAQS)",
+   "type": "Proposed Rule",
+   "subtype": null,
+   "abstract": "The U.S. Environmental Protection Agency (EPA) is providing notice of the Agency's intended approach for area designations for the 2024 primary annual fine particulate matter (PM<INF>2.5</INF>) National Ambient Air Quality Standard (NAAQS) (the 2024 annual PM<INF>2.5</INF> NAAQS) under Clean Air Act (CAA) section 107(d). Details regarding these designations, as well as the EPA's notifications to States, territories, and Tribes regarding their initial area designations are accessible via the Agency's website and public electronic docket. With this notice, the EPA is providing an opportunity ...",
+   "action": "Notice of availability; opportunity for public comment.",
+   "dates": "Comments must be received on or before November 5, 2026.",
+   "agencies": [
+    {
+     "raw_name": "ENVIRONMENTAL PROTECTION AGENCY",
+     "name": "Environmental Protection Agency",
+     "id": 145,
+     "url": "https://www.federalregister.gov/agencies/environmental-protection-agency",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/145",
+     "parent_id": null,
+     "slug": "environmental-protection-agency"
+    }
+   ],
+   "publication_date": "2026-10-06",
+   "effective_on": null,
+   "comments_close_on": "2026-11-05",
+   "docket_ids": [
+    "EPA-HQ-OAR-2024-0078",
+    "FRL-11650-03-OAR"
+   ],
+   "regulation_id_numbers": [
+    "2060-AW33"
+   ],
+   "significant": false,
+   "html_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20468/initial-air-quality-designations-for-the-2024-revised-primary-annual-fine-particle-pm25-national",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-06/pdf/2026-20468.pdf",
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "81",
+     "title": 40
+    }
+   ],
+   "citation": "91 FR 63516",
+   "topics": [],
+   "executive_order_number": null,
+   "presidential_document_number": null,
+   "signing_date": null,
+   "comment_url": "http://www.regulations.gov/commenton/EPA-HQ-OAR-2024-0078-0003"
+  },
+  {
+   "document_number": "2026-20447",
+   "title": "Transparency in Coverage",
+   "type": "Rule",
+   "subtype": null,
+   "abstract": "These final rules set forth requirements that amend the regulations under the Public Health Service Act, the Employee Retirement Income Security Act of 1974, and the Internal Revenue Code regarding price transparency reporting requirements for non- grandfathered group health plans and health insurance issuers offering non-grandfathered group and individual health insurance coverage. Specifically, these final rules are intended to improve the standardization, accuracy, and accessibility of public pricing disclosures in line with the goals of Executive Order 14221, \"Making America Healthy Again ...",
+   "action": "Final rule.",
+   "dates": "These regulations are effective on December 7, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF THE TREASURY",
+     "name": "Treasury Department",
+     "id": 497,
+     "url": "https://www.federalregister.gov/agencies/treasury-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/497",
+     "parent_id": null,
+     "slug": "treasury-department"
+    },
+    {
+     "raw_name": "Internal Revenue Service",
+     "name": "Internal Revenue Service",
+     "id": 254,
+     "url": "https://www.federalregister.gov/agencies/internal-revenue-service",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/254",
+     "parent_id": 497,
+     "slug": "internal-revenue-service"
+    },
+    {
+     "raw_name": "DEPARTMENT OF LABOR",
+     "name": "Labor Department",
+     "id": 271,
+     "url": "https://www.federalregister.gov/agencies/labor-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/271",
+     "parent_id": null,
+     "slug": "labor-department"
+    },
+    {
+     "raw_name": "Employee Benefits Security Administration",
+     "name": "Employee Benefits Security Administration",
+     "id": 131,
+     "url": "https://www.federalregister.gov/agencies/employee-benefits-security-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/131",
+     "parent_id": 271,
+     "slug": "employee-benefits-security-administration"
+    },
+    {
+     "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+     "name": "Health and Human Services Department",
+     "id": 221,
+     "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+     "parent_id": null,
+     "slug": "health-and-human-services-department"
+    }
+   ],
+   "publication_date": "2026-10-06",
+   "effective_on": "2026-12-07",
+   "comments_close_on": null,
+   "docket_ids": [
+    "TD 10058",
+    "CMS-9882-F"
+   ],
+   "regulation_id_numbers": [
+    "0938-AV64",
+    "1210-AC30",
+    "1545-BR51"
+   ],
+   "significant": true,
+   "html_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20447/transparency-in-coverage",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-06/pdf/2026-20447.pdf",
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "54",
+     "title": 26
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "2590",
+     "title": 29
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "147",
+     "title": 45
+    }
+   ],
+   "citation": "91 FR 63748",
+   "topics": [
+    "Aged",
+    "Child support",
+    "Citizenship and naturalization",
+    "Civil rights"
+   ],
+   "executive_order_number": null,
+   "presidential_document_number": null,
+   "signing_date": null,
+   "comment_url": null
+  },
+  {
+   "document_number": "2026-20321",
+   "title": "Inaugurating the Era of Super Intelligence",
+   "type": "Presidential Document",
+   "subtype": "Executive Order",
+   "abstract": null,
+   "action": null,
+   "dates": null,
+   "agencies": [
+    {
+     "raw_name": "EXECUTIVE OFFICE OF THE PRESIDENT",
+     "name": "Executive Office of the President",
+     "id": 538,
+     "url": "https://www.federalregister.gov/agencies/executive-office-of-the-president",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/538",
+     "parent_id": null,
+     "slug": "executive-office-of-the-president"
+    }
+   ],
+   "publication_date": "2026-10-02",
+   "effective_on": null,
+   "comments_close_on": null,
+   "docket_ids": [],
+   "regulation_id_numbers": [],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/10/02/2026-20321/inaugurating-the-era-of-super-intelligence",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-02/pdf/2026-20321.pdf",
+   "cfr_references": [],
+   "citation": "91 FR 63129",
+   "topics": [],
+   "executive_order_number": "14434",
+   "presidential_document_number": "14434",
+   "signing_date": "2026-09-29",
+   "comment_url": null
+  }
+ ]
+}

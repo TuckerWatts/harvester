@@ -1,0 +1,24 @@
+{
+  "title": "Website Tech Stack Detector input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Websites",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Websites to analyze, as domains or URLs, e.g. \"allbirds.com\" or \"https://www.python.org\". Only each site's homepage is fetched (one request, plus robots.txt); a path you add is ignored. Up to 1,000 per run on any Apify plan, including free. Sites that can't be read (robots.txt disallows, blocked, offline) come back as free error rows instead of failing the run.",
+      "prefill": [
+        "wordpress.org",
+        "webflow.com",
+        "react.dev",
+        "python.org"
+      ],
+      "minItems": 1,
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "urls"
+  ]
+}

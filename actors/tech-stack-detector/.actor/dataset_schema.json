@@ -1,0 +1,60 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "site",
+          "error"
+        ],
+        "description": "Row kind. \"site\" rows are charged; \"error\" rows (free) explain why a website has no data."
+      }
+    }
+  },
+  "views": {
+    "sites": {
+      "title": "Sites",
+      "transformation": {
+        "fields": [
+          "input",
+          "finalUrl",
+          "statusCode",
+          "platform",
+          "technologyCount",
+          "categories",
+          "title",
+          "scrapedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "finalUrl": {
+            "format": "link"
+          },
+          "technologyCount": {
+            "format": "number"
+          },
+          "categories": {
+            "format": "object"
+          }
+        }
+      }
+    },
+    "errors": {
+      "title": "Errors",
+      "transformation": {
+        "fields": [
+          "target",
+          "reason",
+          "message"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

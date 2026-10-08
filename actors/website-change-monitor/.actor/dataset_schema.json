@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "type": { "type": "string", "enum": ["change", "baseline", "unchanged", "error"], "description": "Row kind. Only \"change\" rows are charged. \"baseline\" = first check of a page, \"unchanged\" = only with emitUnchanged, \"error\" = why a page couldn't be checked." }
+    }
+  },
+  "views": {
+    "changes": {
+      "title": "Changes",
+      "transformation": { "fields": ["type", "url", "title", "summary", "changeRatio", "addedLines", "removedLines", "checkedAt", "previousCheckedAt"] },
+      "display": { "component": "table", "properties": { "url": { "format": "link" }, "addedLines": { "format": "array" }, "removedLines": { "format": "array" } } }
+    },
+    "checks": {
+      "title": "All checks",
+      "transformation": { "fields": ["type", "url", "title", "selector", "checkedAt", "textHash", "newTextHash", "lineCount", "warning"] },
+      "display": { "component": "table", "properties": { "url": { "format": "link" } } }
+    },
+    "errors": {
+      "title": "Errors",
+      "transformation": { "fields": ["target", "reason", "message"] },
+      "display": { "component": "table" }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "type": { "type": "string", "enum": ["domain", "error"], "description": "Row kind. \"domain\" is one charged report per domain; \"error\" rows (not charged) explain why an input has no report." },
+      "domain": { "type": "string", "description": "Registrable domain that was checked." },
+      "score": { "type": "integer", "description": "0-100 health score: 100 minus a fixed penalty per issue." },
+      "grade": { "type": "string", "enum": ["A", "B", "C", "D", "F"] },
+      "issues": { "type": "array", "items": { "type": "string" }, "description": "Plain-language problems, most severe first. Empty when nothing was found." }
+    }
+  },
+  "views": {
+    "domains": {
+      "title": "Domains",
+      "transformation": {
+        "fields": ["domain", "score", "grade", "issues", "email.spf.all", "email.dmarc.policy", "email.mxPresent", "ssl.issuer", "ssl.daysUntilExpiry", "ssl.coversHost", "registration.registrar", "registration.createdAt", "registration.expiresAt", "checkedAt"],
+        "flatten": ["email", "email.spf", "email.dmarc", "ssl", "registration"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "email.spf.all": { "label": "SPF all" },
+          "email.dmarc.policy": { "label": "DMARC policy" },
+          "email.mxPresent": { "label": "MX", "format": "boolean" },
+          "ssl.issuer": { "label": "SSL issuer" },
+          "ssl.daysUntilExpiry": { "label": "SSL days left", "format": "number" },
+          "ssl.coversHost": { "label": "SSL name match", "format": "boolean" },
+          "registration.registrar": { "label": "Registrar" },
+          "registration.createdAt": { "label": "Registered", "format": "date" },
+          "registration.expiresAt": { "label": "Expires", "format": "date" }
+        }
+      }
+    },
+    "errors": {
+      "title": "Errors",
+      "transformation": { "fields": ["target", "reason", "message"] },
+      "display": { "component": "table" }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Website Change Monitor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Pages to watch",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Public page URLs, one per line, up to 200 per run, e.g. \"https://competitor.com/pricing\". To watch only part of a page, add a CSS selector after a | : \"https://competitor.com/pricing | .pricing-table\". Pages that can't be read (robots.txt disallows, login wall, bot check, 404) come back as free error rows instead of failing the run.",
+      "prefill": [
+        "https://www.gnu.org/licenses/gpl-3.0.html",
+        "https://www.iana.org/help/example-domains",
+        "https://www.rfc-editor.org/rfc/rfc9110.html | h1"
+      ],
+      "minItems": 1,
+      "maxItems": 200
+    },
+    "cssSelector": {
+      "title": "CSS selector (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Watch only the elements matching this selector on every page, e.g. \".pricing-table\", \"#changelog\", \"main article\". A selector after | on a URL line overrides it for that page. Empty: the page's main content (its <main> or single <article>, else the body), minus navigation, header, footer, scripts and styles."
+    },
+    "excludeSelector": {
+      "title": "Exclude selector (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Remove elements matching this CSS selector before comparing, e.g. \"#cookie-banner, .related-posts, .testimonials\". Use it for widgets that change on every visit."
+    },
+    "ignorePatterns": {
+      "title": "Ignore patterns (regex)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Regular expressions for noise to ignore, matched case-insensitively within each line of text; matching text is removed before comparing. E.g. \"last updated: .*\", \"\\\\d+ (people|users) online\", \"© \\\\d{4}\"."
+    },
+    "minChangeChars": {
+      "title": "Minimum change size (characters)",
+      "type": "integer",
+      "default": 10,
+      "minimum": 1,
+      "description": "Report a change only when the added and removed lines total at least this many characters. Smaller edits are not lost: they add up and are reported once the total passes the threshold."
+    },
+    "emitUnchanged": {
+      "title": "Also return unchanged pages",
+      "type": "boolean",
+      "default": false,
+      "description": "Add a free \"unchanged\" row for each page that didn't change, as proof it was checked. Off by default for API calls and schedules, so you only get changes; on in this form so a repeat test run still shows results.",
+      "prefill": true
+    }
+  },
+  "required": ["urls"]
+}
