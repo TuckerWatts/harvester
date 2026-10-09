@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sam-gov-opportunities-monitor",
+  "title": "SAM.gov Contract Opportunities Monitor — New Federal Bids for Your NAICS & Keywords",
+  "description": "New U.S. federal contract opportunities from SAM.gov's official API, filtered by NAICS code, keyword, set-aside, notice type and state. Schedule it to get only bids posted since the last run.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 128
+}

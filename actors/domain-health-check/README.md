@@ -1,6 +1,6 @@
 # Domain Health Check — DNS, Email Security, SSL & Domain Age
 
-Check up to 1,000 domains in one run and get one clean JSON row per domain: DNS records, email security (SPF, DMARC, DKIM), the SSL certificate (issuer, expiry, name match, TLS version), and registration dates from RDAP (domain age, expiry, registrar), plus a **0–100 score** and a list of **plain-language issues** like "No DMARC record" or "SSL certificate expires in 9 days".
+Check up to 1,000 domains in one run and get one clean JSON row per domain: DNS records, email security (SPF, DMARC, DKIM), the SSL certificate (issuer, expiry, name match, TLS version), and, optionally, registration dates from RDAP (domain age, expiry, registrar), plus a **0–100 score** and a list of **plain-language issues** like "No DMARC record" or "SSL certificate expires in 9 days".
 
 - **Official sources, no scraping.** DNS over HTTPS (Cloudflare, falling back to Google Public DNS), a direct TLS handshake on port 443, and each registry's public RDAP service. No browser, no proxies, no login.
 - **Answers, not just records.** Every row has a score, a grade and a ready-to-send list of issues, most severe first. The raw records are there too.
@@ -19,7 +19,7 @@ Check up to 1,000 domains in one run and get one clean JSON row per domain: DNS 
 | Field | Required | Description |
 |---|---|---|
 | `domains` | yes | Domains, hostnames or URLs, e.g. `example.com`, `https://www.example.co.uk/page`. Reduced to the registrable domain (`example.co.uk`). Up to 1,000 per run. |
-| `checkRegistration` | no | Look up registrar and dates via RDAP. Default `true`. Turn off for DNS, email and SSL only, which is faster for big lists. |
+| `checkRegistration` | no | Look up registrar and dates via RDAP. Default `false`. Some registries' terms (e.g. Verisign for `.com`/`.net`) prohibit high-volume automated lookups, so turn it on only for modest lists. |
 
 ```json
 {
@@ -132,7 +132,7 @@ Set a **maximum charge per run** to cap spending. When the run reaches it, it st
 - Up to 1,000 domains per run; split bigger lists across runs. The free Apify plan works with the same limit; your plan's usage credit is the only cap.
 - Registrable domains only: `blog.example.com` is checked as `example.com`. Shared-hosting suffixes on the Public Suffix List's private section (e.g. `github.io`) are treated as the domain itself.
 - RDAP registration data is available for all generic TLDs (`.com`, `.org`, `.dev`, ...) and many ccTLDs (`.uk`, `.fr`, `.nl`, ...), but not for registries that don't run RDAP (`.de`, `.io`, `.ch` and others): those rows have `lookup: "unsupported_tld"` and `null` dates, and are still full reports otherwise.
-- Requests are polite: at most one RDAP request per second per registry (honoring `Retry-After`), and DNS queries are paced. A registry that keeps rate-limiting returns a free `rate_limited` error row for that domain; the run continues. It never tries to get around a limit. About 1,000 `.com` domains take roughly 17 minutes with registration on, a few minutes with it off.
+- Requests are polite: at most one RDAP request per second per registry (honoring `Retry-After`), and DNS queries are paced. A registry that keeps rate-limiting returns a free `rate_limited` error row for that domain; the run continues. It never tries to get around a limit. About 1,000 `.com` domains take roughly 17 minutes with registration on, a few minutes with it off (the default).
 - Public data only: DNS, a public TLS handshake and public registry data. No personal data: contact details from RDAP are dropped and mailbox names in TXT and DMARC records are masked.
 - This is a hygiene check, not a penetration test: it does not scan ports, crawl pages, or test mail servers.
 

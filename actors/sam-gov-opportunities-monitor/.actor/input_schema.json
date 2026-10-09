@@ -1,0 +1,150 @@
+{
+  "title": "SAM.gov Contract Opportunities Monitor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "apiKey": {
+      "title": "SAM.gov API key",
+      "type": "string",
+      "editor": "textfield",
+      "isSecret": true,
+      "description": "Your free SAM.gov public API key (sign in at sam.gov, open Account Details, request a Public API Key). Required. It is stored encrypted and only sent to api.sam.gov. A personal key allows about 10 requests a day (1,000 if your SAM.gov account has a role); each search below uses one request per 1,000 results."
+    },
+    "naicsCodes": {
+      "title": "NAICS codes",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Industry codes to watch, e.g. \"541512\" (computer systems design) or \"561720\" (janitorial). Up to 20; each code is one API request, so keep the list short on a personal key. Leave empty to search all industries.",
+      "prefill": [
+        "541512"
+      ],
+      "maxItems": 20
+    },
+    "keywords": {
+      "title": "Keywords in title",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Words or phrases that must appear in the opportunity title, e.g. \"cybersecurity\", \"janitorial\". Any one keyword matches. Up to 20. Without NAICS codes, each keyword is one API request.",
+      "maxItems": 20
+    },
+    "noticeTypes": {
+      "title": "Notice types",
+      "type": "array",
+      "editor": "select",
+      "description": "Only these notice types. Leave empty for all types, including award notices.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "solicitation",
+          "combined_synopsis_solicitation",
+          "presolicitation",
+          "sources_sought",
+          "special_notice",
+          "award_notice",
+          "justification",
+          "sale_of_surplus_property",
+          "intent_to_bundle"
+        ],
+        "enumTitles": [
+          "Solicitation",
+          "Combined Synopsis/Solicitation",
+          "Presolicitation",
+          "Sources Sought",
+          "Special Notice",
+          "Award Notice",
+          "Justification (J&A)",
+          "Sale of Surplus Property",
+          "Intent to Bundle Requirements (DoD-funded)"
+        ]
+      },
+      "prefill": [
+        "solicitation",
+        "combined_synopsis_solicitation",
+        "presolicitation",
+        "sources_sought"
+      ]
+    },
+    "setAsides": {
+      "title": "Set-aside types",
+      "type": "array",
+      "editor": "select",
+      "description": "Only opportunities reserved for these set-aside programs (e.g. Total Small Business, 8(a), SDVOSB, WOSB, HUBZone). Leave empty for any set-aside or none.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "SBA",
+          "SBP",
+          "8A",
+          "8AN",
+          "HZC",
+          "HZS",
+          "SDVOSBC",
+          "SDVOSBS",
+          "WOSB",
+          "WOSBSS",
+          "EDWOSB",
+          "EDWOSBSS",
+          "LAS",
+          "IEE",
+          "ISBEE",
+          "BICiv",
+          "VSA",
+          "VSS"
+        ],
+        "enumTitles": [
+          "Total Small Business Set-Aside (FAR 19.5)",
+          "Partial Small Business Set-Aside (FAR 19.5)",
+          "8(a) Set-Aside (FAR 19.8)",
+          "8(a) Sole Source (FAR 19.8)",
+          "HUBZone Set-Aside (FAR 19.13)",
+          "HUBZone Sole Source (FAR 19.13)",
+          "Service-Disabled Veteran-Owned Small Business Set-Aside (FAR 19.14)",
+          "SDVOSB Sole Source (FAR 19.14)",
+          "Women-Owned Small Business Program Set-Aside (FAR 19.15)",
+          "WOSB Program Sole Source (FAR 19.15)",
+          "Economically Disadvantaged WOSB Program Set-Aside (FAR 19.15)",
+          "EDWOSB Program Sole Source (FAR 19.15)",
+          "Local Area Set-Aside (FAR 26.2)",
+          "Indian Economic Enterprise Set-Aside (Interior)",
+          "Indian Small Business Economic Enterprise Set-Aside (Interior)",
+          "Buy Indian Set-Aside (HHS/Indian Health Service)",
+          "Veteran-Owned Small Business Set-Aside (VA)",
+          "Veteran-Owned Small Business Sole Source (VA)"
+        ]
+      }
+    },
+    "states": {
+      "title": "Place of performance (states)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Two-letter state codes for where the work is done, e.g. \"VA\", \"MD\", \"DC\". Leave empty for anywhere."
+    },
+    "postedWithinDays": {
+      "title": "Posted within (days)",
+      "type": "integer",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 365,
+      "prefill": 7,
+      "description": "Only opportunities posted in the last N days (1-365). For a daily schedule, 2-3 days is plenty."
+    },
+    "onlyNew": {
+      "title": "Only new opportunities",
+      "type": "boolean",
+      "default": true,
+      "prefill": false,
+      "description": "Skip opportunities a previous run with the same filters already returned. On by default for API calls and schedules; unchecked in this form so a first try shows results. Turn it on when you schedule the Actor (e.g. daily) to get only new bids each time."
+    },
+    "maxResults": {
+      "title": "Max results per run",
+      "type": "integer",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 5000,
+      "description": "Stop after this many opportunities (1-5000). With \"Only new\" on, the rest are returned on the next run."
+    }
+  },
+  "required": [
+    "apiKey"
+  ]
+}

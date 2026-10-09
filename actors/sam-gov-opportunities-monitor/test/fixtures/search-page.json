@@ -1,0 +1,116 @@
+{
+  "_note": "Constructed from the documented v2 response schema (https://open.gsa.gov/api/get-opportunities-public-api/); api.sam.gov was not reachable without a key when this was written. Values are illustrative.",
+  "totalRecords": 3,
+  "limit": 1000,
+  "offset": 0,
+  "opportunitiesData": [
+    {
+      "noticeId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "title": "Cybersecurity Support Services for Network Operations",
+      "solicitationNumber": "W91QF5-26-R-0042",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE ARMY.AMC.ACC.ACC-APG",
+      "fullParentPathCode": "097.2100.W6QK.W91QF5",
+      "postedDate": "2026-10-05",
+      "type": "Solicitation",
+      "baseType": "Solicitation",
+      "archiveType": "autocustom",
+      "archiveDate": "2026-12-31",
+      "typeOfSetAsideDescription": "Total Small Business Set-Aside (FAR 19.5)",
+      "typeOfSetAside": "SBA",
+      "responseDeadLine": "2026-11-04T14:00:00-04:00",
+      "naicsCode": "541512",
+      "classificationCode": "DJ01",
+      "active": "Yes",
+      "award": null,
+      "pointOfContact": [
+        { "type": "primary", "title": "Contract Specialist", "fullName": "Jane Example", "email": "jane.example@agency.example.gov", "phone": "555-010-0100", "fax": null, "additionalInfo": null }
+      ],
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "organizationType": "OFFICE",
+      "officeAddress": { "zipcode": "21005", "city": "ABERDEEN PROVING GROU", "countryCode": "USA", "state": "MD" },
+      "placeOfPerformance": {
+        "city": { "code": "1150", "name": "Aberdeen Proving Ground" },
+        "state": { "code": "MD", "name": "Maryland" },
+        "zip": "21005",
+        "country": { "code": "USA", "name": "UNITED STATES" }
+      },
+      "additionalInfoLink": null,
+      "uiLink": "https://sam.gov/opp/a1b2c3d4e5f60718293a4b5c6d7e8f90/view",
+      "links": [{ "rel": "self", "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=a1b2c3d4e5f60718293a4b5c6d7e8f90&limit=1" }],
+      "resourceLinks": ["https://sam.gov/api/prod/opps/v3/opportunities/resources/files/0f1e2d3c4b5a/download?api_key=SHOULD_BE_STRIPPED&token="]
+    },
+    {
+      "noticeId": "0badc0ffee0000000000000000000001",
+      "title": "Janitorial Services - VA Medical Center",
+      "solicitationNumber": "36C24626Q0099",
+      "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.246-NETWORK CONTRACT OFFICE 6 (36C246)",
+      "fullParentPathCode": "036.3600.36C246",
+      "postedDate": "2026-10-06",
+      "type": "Combined Synopsis/Solicitation",
+      "baseType": "Combined Synopsis/Solicitation",
+      "archiveType": "auto15",
+      "archiveDate": null,
+      "typeOfSetAsideDescription": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+      "typeOfSetAside": "SDVOSBC",
+      "responseDeadLine": "2026-10-20T16:00:00-04:00",
+      "naicsCode": "561720",
+      "classificationCode": "S201",
+      "active": "Yes",
+      "award": null,
+      "pointOfContact": [
+        { "type": "primary", "title": null, "fullName": "John Sample", "email": "john.sample@agency.example.gov", "phone": "555-010-0199", "fax": null, "additionalInfo": null }
+      ],
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0badc0ffee0000000000000000000001",
+      "organizationType": "OFFICE",
+      "officeAddress": { "zipcode": "23667", "city": "HAMPTON", "countryCode": "USA", "state": "VA" },
+      "placeOfPerformance": {
+        "city": { "code": "35000", "name": "Hampton" },
+        "state": { "code": "VA", "name": "Virginia" },
+        "zip": "23667",
+        "country": { "code": "USA", "name": "UNITED STATES" }
+      },
+      "additionalInfoLink": "https://www.example.gov/more-info",
+      "uiLink": "https://sam.gov/opp/0badc0ffee0000000000000000000001/view",
+      "links": [],
+      "resourceLinks": null
+    },
+    {
+      "noticeId": "fedcba98765432100123456789abcdef",
+      "title": "Award: Network Cybersecurity Monitoring Tools",
+      "solicitationNumber": "70RCSA26Q00000123",
+      "fullParentPathName": "HOMELAND SECURITY, DEPARTMENT OF.CYBERSECURITY AND INFRASTRUCTURE SECURITY AGENCY",
+      "fullParentPathCode": "070.7022",
+      "postedDate": "2026-10-03",
+      "type": "Award Notice",
+      "baseType": "Award Notice",
+      "archiveType": "autocustom",
+      "archiveDate": "2026-11-02",
+      "typeOfSetAsideDescription": null,
+      "typeOfSetAside": null,
+      "responseDeadLine": null,
+      "naicsCode": "541512",
+      "classificationCode": "7A21",
+      "active": "Yes",
+      "award": {
+        "date": "2026-09-30",
+        "number": "70RCSA26C00000077",
+        "amount": "1250000.00",
+        "awardee": {
+          "name": "Example Systems LLC",
+          "ueiSAM": "ABCDEF123456",
+          "location": { "streetAddress": "1 Example Way", "city": { "code": "", "name": "Arlington" }, "state": { "code": "VA", "name": "Virginia" }, "country": { "code": "USA", "name": "UNITED STATES" }, "zip": "22201" }
+        }
+      },
+      "pointOfContact": [],
+      "description": null,
+      "organizationType": "OFFICE",
+      "officeAddress": null,
+      "placeOfPerformance": null,
+      "additionalInfoLink": null,
+      "uiLink": null,
+      "links": [],
+      "resourceLinks": []
+    }
+  ],
+  "links": [{ "rel": "self", "href": "https://api.sam.gov/prod/opportunities/v2/search?limit=1000&offset=0" }]
+}

@@ -1,0 +1,56 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "opportunity",
+          "error"
+        ],
+        "description": "Row kind. \"error\" rows (not charged) explain why a search has no data."
+      }
+    }
+  },
+  "views": {
+    "opportunities": {
+      "title": "Opportunities",
+      "transformation": {
+        "fields": [
+          "postedDate",
+          "title",
+          "noticeType",
+          "department",
+          "naicsCode",
+          "setAside",
+          "responseDeadline",
+          "placeOfPerformance",
+          "solicitationNumber",
+          "samUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "samUrl": {
+            "format": "link"
+          }
+        }
+      }
+    },
+    "errors": {
+      "title": "Errors",
+      "transformation": {
+        "fields": [
+          "target",
+          "reason",
+          "message"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

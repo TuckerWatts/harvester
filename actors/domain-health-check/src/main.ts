@@ -35,7 +35,7 @@ if (targets.length > MAX_TARGETS) await Actor.fail(`Too many domains (${targets.
 const doh = new Doh(new PoliteClient({ userAgent: USER_AGENT, delayMs: 20, timeoutMs: 15_000, maxAttempts: 3 }));
 // RDAP registries throttle: at most one request per second per registry, Retry-After honored.
 const rdap = new Rdap(new PoliteClient({ userAgent: USER_AGENT, delayMs: 1_000, timeoutMs: 20_000, maxAttempts: 4, log: (m) => log.info(m) }), (m) => log.warning(m));
-const checkRegistration = input.checkRegistration ?? true;
+const checkRegistration = input.checkRegistration ?? false;
 const charger = new Charger(RESULT_EVENT);
 
 const summaries = await runTargets(targets, {

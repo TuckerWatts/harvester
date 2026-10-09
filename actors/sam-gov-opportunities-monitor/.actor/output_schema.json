@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SAM.gov Contract Opportunities Monitor output",
+  "description": "Opportunity rows and free error rows in the default dataset, plus a per-search run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "All rows. Each row's \"type\" is \"opportunity\" or \"error\".",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "opportunitiesTable": {
+      "type": "string",
+      "title": "Opportunities (table view)",
+      "description": "Key opportunity fields.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=opportunities"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Per-search status, result counts, and whether the max charge limit or the API key's daily limit stopped the run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

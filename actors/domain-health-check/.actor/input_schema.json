@@ -19,8 +19,8 @@
     "checkRegistration": {
       "title": "Look up registration (RDAP)",
       "type": "boolean",
-      "default": true,
-      "description": "Look up the domain's registrar, creation and expiry dates via the registry's public RDAP service (at most one request per second per registry). Turn off for DNS, email and SSL checks only, which is faster for big lists. Some ccTLDs (e.g. .de, .io, .ch) offer no RDAP; their registration fields are null with lookup \"unsupported_tld\"."
+      "default": false,
+      "description": "Off by default. Turn on to look up the domain's registrar, creation and expiry dates via the registry's public RDAP service (at most one request per second per registry). Some registries' terms (e.g. Verisign for .com/.net) prohibit high-volume automated lookups, so enable it only for modest lists you have a lawful reason to check. Some ccTLDs (e.g. .de, .io, .ch) offer no RDAP; their registration fields are null with lookup \"unsupported_tld\"."
     }
   },
   "required": [
